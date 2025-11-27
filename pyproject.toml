@@ -1,0 +1,13 @@
+[project]
+name = "agenticpipeline"
+version = "0.1.0"
+description = "Agentic pipeline for call-centre transcripts"
+authors = ["Anish <anish@example.com>"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
