@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional
 import os
 
 from dotenv import load_dotenv
@@ -9,9 +9,11 @@ from google import generativeai as genai
 
 from src.agents.consolidator import Consolidator, ConsolidatedOutput
 from src.agents.memory_agent import MemoryAgent
+from src.agents.question_cache import QuestionCache
 from src.agents.query_planner import PlannedQuery, QueryPlanner
 from src.agents.tool_router import ToolDecision, ToolRouter
 from src.tools.base import ToolInterface
+from src.tools.fast_fact import FastFactStore
 
 
 class GeminiClient:
@@ -59,6 +61,7 @@ class PipelineTelemetry:
     decisions: List[ToolDecision] = field(default_factory=list)
     consolidation_rounds: List[ConsolidatedOutput] = field(default_factory=list)
     memory_snapshots: List[Dict[str, str]] = field(default_factory=list)
+    cache_summary: Optional[dict] = None
 
 
 class AgenticPipeline:
@@ -70,10 +73,14 @@ class AgenticPipeline:
         consolidator: Consolidator | None = None,
         memory_agent: MemoryAgent | None = None,
         llm: GeminiClient | None = None,
+        question_cache: QuestionCache | None = None,
+        fast_fact_store: FastFactStore | None = None,
     ) -> None:
         self.tools = tools
         self.planner = planner or QueryPlanner()
         self.llm = llm or GeminiClient()
+        self.question_cache = question_cache or QuestionCache()
+        self.fast_fact_store = fast_fact_store or FastFactStore()
         tool_descriptions = {
             name: getattr(tool, "description", f"{name} tool")
             for name, tool in tools.items()
@@ -88,6 +95,8 @@ class AgenticPipeline:
 
     def run(self, user_query: str, max_rounds: int = 2) -> Dict[str, object]:
         telemetry = PipelineTelemetry()
+        use_cache = self.question_cache.should_use_cache(user_query)
+        has_fast_fact = self.fast_fact_store.has_match(user_query)
         plans = self.planner.decompose(user_query)
         telemetry.plans = plans
 
@@ -99,6 +108,18 @@ class AgenticPipeline:
             round_sufficient = False
             while round_idx < max_rounds and not round_sufficient:
                 decisions = self.router.decide(plan.query)
+                if (
+                    use_cache
+                    and "cache" in self.tools
+                    and not any(dec.tool_name == "cache" for dec in decisions)
+                ):
+                    decisions.append(ToolDecision(tool_name="cache", rationale="forced follow-up cache"))
+                if (
+                    has_fast_fact
+                    and "fast_fact" in self.tools
+                    and not any(dec.tool_name == "fast_fact" for dec in decisions)
+                ):
+                    decisions.append(ToolDecision(tool_name="fast_fact", rationale="fast-fact match"))
                 telemetry.decisions.extend(decisions)
                 results = self.router.run_tools(plan.query, [d.tool_name for d in decisions])
                 for result in results:
@@ -122,6 +143,7 @@ class AgenticPipeline:
                 round_idx += 1
 
         telemetry.memory_snapshots = self.memory.summarize()
+        telemetry.cache_summary = self.question_cache.summary()
         final_context = "\n".join(consolidated_chunks) or "No supporting chunks found."
         reasoning_section = "\n".join(consolidated_reasoning)
         prompt = (
@@ -130,6 +152,18 @@ class AgenticPipeline:
             f"User question: {user_query}\nProvide a factual, numerical when relevant, grounded answer."
         )
         answer = self.llm.generate(prompt)
+
+        if consolidated_chunks or consolidated_reasoning:
+            if use_cache and self.question_cache.has_context():
+                self.question_cache.extend_session(user_query, consolidated_chunks, consolidated_reasoning, answer)
+            else:
+                self.question_cache.start_session(user_query, consolidated_chunks, consolidated_reasoning, answer)
+        else:
+            if not use_cache:
+                self.question_cache.start_session(user_query, [], [], answer)
+
+        if answer:
+            self.fast_fact_store.add_fact(user_query, answer)
 
         return {
             "answer": answer,

@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
-from typing import List
 
 from rich.console import Console
 
+from src.agents.question_cache import QuestionCache
 from src.data.transcript_store import TranscriptRecord, TranscriptStore
 from src.pipeline import AgenticPipeline
+from src.tools.fast_fact import FastFactStore, FastFactTool
+from src.tools.cache import CacheTool
 from src.tools.evidence import EvidenceTool
 from src.tools.fact import FactTool
 from src.tools.numerical import NumericalTool
@@ -44,12 +46,20 @@ def main() -> None:
     args = parser.parse_args()
 
     store = bootstrap_store(args.transcript_file)
+    question_cache = QuestionCache()
+    fast_fact_store = FastFactStore()
     tools = {
         "evidence": EvidenceTool(store),
         "fact": FactTool(store),
         "numerical": NumericalTool(store),
+        "cache": CacheTool(question_cache),
+        "fast_fact": FastFactTool(fast_fact_store),
     }
-    pipeline = AgenticPipeline(tools=tools)
+    pipeline = AgenticPipeline(
+        tools=tools,
+        question_cache=question_cache,
+        fast_fact_store=fast_fact_store,
+    )
     result = pipeline.run(args.query)
 
     console.rule("Answer")
@@ -59,6 +69,13 @@ def main() -> None:
     console.print(f"Decisions made: {len(result['telemetry'].decisions)}")
     console.print(f"Consolidation rounds: {len(result['telemetry'].consolidation_rounds)}")
     console.print(f"Memory entries: {len(result['telemetry'].memory_snapshots)}")
+    cache_summary = result["telemetry"].cache_summary or {}
+    if cache_summary:
+        console.print(
+            f"Cache: root='{cache_summary.get('root_question')}' "
+            f"(chunks={cache_summary.get('chunks')}, follow-ups={cache_summary.get('follow_ups')})"
+        )
+    console.print(f"Fast facts stored: {len(fast_fact_store)}")
 
 
 if __name__ == "__main__":
