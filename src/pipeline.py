@@ -32,6 +32,26 @@ class GeminiClient:
         response = self.client.generate_content(prompt)
         return response.text or ""
 
+    def choose_tools(self, query: str, tool_descriptions: Dict[str, str]) -> List[str]:
+        """Ask Gemini which tools to invoke for the current query."""
+        if not tool_descriptions:
+            return []
+        catalog = "\n".join(f"- {name}: {desc}" for name, desc in tool_descriptions.items())
+        prompt = (
+            "System: You decide which tools to call for the user query. "
+            "Respond with a comma-separated list of tool names and nothing else.\n"
+            f"Available tools:\n{catalog}\n\n"
+            f"User query: {query}\n"
+            "Answer:"
+        )
+        raw = self.generate(prompt)
+        selections: List[str] = []
+        for token in raw.replace("\n", ",").split(","):
+            cleaned = token.strip().lower().strip("-• ")
+            if cleaned and cleaned in tool_descriptions:
+                selections.append(cleaned)
+        return selections
+
 
 @dataclass
 class PipelineTelemetry:
@@ -53,10 +73,18 @@ class AgenticPipeline:
     ) -> None:
         self.tools = tools
         self.planner = planner or QueryPlanner()
-        self.router = router or ToolRouter(tools)
+        self.llm = llm or GeminiClient()
+        tool_descriptions = {
+            name: getattr(tool, "description", f"{name} tool")
+            for name, tool in tools.items()
+        }
+        self.router = router or ToolRouter(
+            tools,
+            selector=self.llm.choose_tools,
+            tool_descriptions=tool_descriptions,
+        )
         self.consolidator = consolidator or Consolidator()
         self.memory = memory_agent or MemoryAgent()
-        self.llm = llm or GeminiClient()
 
     def run(self, user_query: str, max_rounds: int = 2) -> Dict[str, object]:
         telemetry = PipelineTelemetry()
