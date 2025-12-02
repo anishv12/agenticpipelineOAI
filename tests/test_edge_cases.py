@@ -12,11 +12,15 @@ def build_pipeline(store):
     from src.tools.fact import FactTool
     from src.tools.numerical import NumericalTool
 
+    from pathlib import Path
+    
     question_cache = QuestionCache()
     fast_fact_store = FastFactStore()
+    evidence_data_path = Path("data/evidence/proprocessed_20kdata.json")
+    
     tools = {
-        "evidence": EvidenceTool(store),
-        "fact": FactTool(store),
+        "evidence": EvidenceTool(evidence_data_path),
+        "fact": FactTool(),  # CRAG-based fact tool with ChromaDB
         "numerical": NumericalTool(store),
         "cache": CacheTool(question_cache),
         "fast_fact": FastFactTool(fast_fact_store),

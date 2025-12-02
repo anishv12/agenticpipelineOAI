@@ -5,6 +5,13 @@ from pathlib import Path
 
 from rich.console import Console
 
+# Force load environment variables from .env file (override system env vars)
+import os
+from dotenv import load_dotenv
+if 'GEMINI_API_KEY' in os.environ:
+    del os.environ['GEMINI_API_KEY']
+load_dotenv(override=True)
+
 from src.agents.question_cache import QuestionCache
 from src.data.transcript_store import TranscriptRecord, TranscriptStore
 from src.pipeline import AgenticPipeline
@@ -12,7 +19,6 @@ from src.tools.fast_fact import FastFactStore, FastFactTool
 from src.tools.cache import CacheTool
 from src.tools.evidence import EvidenceTool
 from src.tools.fact import FactTool
-from src.tools.numerical import NumericalTool
 
 console = Console()
 
@@ -43,15 +49,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Run the agentic pipeline")
     parser.add_argument("--query", required=True, help="User question")
     parser.add_argument("--transcript-file", help="Path to transcripts JSONL", default=None)
+    parser.add_argument("--verbose-tools", action="store_true", help="Print which tools are selected for each query")
     args = parser.parse_args()
 
     store = bootstrap_store(args.transcript_file)
     question_cache = QuestionCache()
     fast_fact_store = FastFactStore()
+    
+    # Evidence tool uses Orthogonal Causal Evidence Retrieval
+    evidence_vector_path = Path("data/evidence/orthogonal/turns_embeddings_combined.npy")
+    evidence_meta_path = Path("data/evidence/orthogonal/metadata_combined.json")
+    
     tools = {
-        "evidence": EvidenceTool(store),
-        "fact": FactTool(store),
-        "numerical": NumericalTool(store),
+        "evidence": EvidenceTool(
+            data_path=evidence_meta_path.parent,  # For backward compatibility
+            vector_path=evidence_vector_path,
+            meta_path=evidence_meta_path
+        ),
+        "fact": FactTool(),  # CRAG-based fact tool with ChromaDB
         "cache": CacheTool(question_cache),
         "fast_fact": FastFactTool(fast_fact_store),
     }
@@ -60,7 +75,7 @@ def main() -> None:
         question_cache=question_cache,
         fast_fact_store=fast_fact_store,
     )
-    result = pipeline.run(args.query)
+    result = pipeline.run(args.query, verbose_tools=args.verbose_tools)
 
     console.rule("Answer")
     console.print(result["answer"])
