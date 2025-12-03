@@ -6,7 +6,7 @@ from tool_router import ToolRouter  # you already have this implemented
 
 def main() -> None:
     # Prefer environment variable, fallback to placeholder
-    api_key = os.getenv("GEMINI_API_KEY", "your_api_key")
+    api_key = "AIzaSyDw7c22vNHZ93pKvexuezyYnOODUsPzTIY"
 
     if api_key == "your_api_key":
         print("⚠️  Warning: Using placeholder API key. Set GEMINI_API_KEY env var or edit main_LLM.py.")
