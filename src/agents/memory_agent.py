@@ -1,37 +1,125 @@
-from __future__ import annotations
-
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import List, Optional
+import textwrap
+import google.generativeai as genai
 
-from src.tools.base import ToolResult
+
+# -----------------------------
+# 1. Conversation Memory
+# -----------------------------
+
+@dataclass
+class Turn:
+    user: str
+    assistant: str
 
 
 @dataclass
-class MemoryEntry:
-    query: str
-    tool_name: str
-    chunk_ids: List[str]
-    summary: str
+class ConversationMemory:
+    """
+    Stores previous queries and answers and can serialize them
+    into a compact context for the LLM.
+    """
+    max_turns: int = 10  # keep only the latest N turns
+    turns: List[Turn] = field(default_factory=list)
+
+    def add_turn(self, user: str, assistant: str) -> None:
+        self.turns.append(Turn(user=user, assistant=assistant))
+        # Trim to max_turns
+        if len(self.turns) > self.max_turns:
+            self.turns = self.turns[-self.max_turns:]
+
+    def to_context_string(self) -> str:
+        """
+        Convert stored turns into a compact text block.
+        You can customize this format as needed.
+        """
+        lines = []
+        for i, t in enumerate(self.turns, start=1):
+            lines.append(f"Turn {i}:")
+            lines.append(f"  User: {t.user}")
+            lines.append(f"  Assistant: {t.assistant}")
+        return "\n".join(lines)
 
 
-class MemoryAgent:
-    """Stores retrieved chunks for follow-up queries."""
+# -----------------------------
+# 2. Context-Aware Query Simplifier (Gemini 2.5 Flash)
+# -----------------------------
 
-    def __init__(self) -> None:
-        self.entries: List[MemoryEntry] = []
+class ContextAwareQuerySimplifier:
+    """
+    Uses an LLM (Gemini 2.5 Flash) to simplify a user query based
+    on previous Q&A context.
+    """
 
-    def store(self, query: str, result: ToolResult) -> None:
-        chunk_ids = [chunk.call_id for chunk in result.chunks]
-        summary = result.reasoning
-        self.entries.append(MemoryEntry(query=query, tool_name=result.tool_name, chunk_ids=chunk_ids, summary=summary))
+    SYSTEM_PROMPT = textwrap.dedent("""
+        You are a query simplifier that uses conversation context.
 
-    def lookup(self, query: str) -> List[MemoryEntry]:
-        query_tokens = set(query.lower().split())
-        matched: List[MemoryEntry] = []
-        for entry in self.entries:
-            if query_tokens & set(entry.query.lower().split()):
-                matched.append(entry)
-        return matched
+        Your job:
+        - Read the previous queries and answers.
+        - Read the current user query.
+        - Infer what the user actually means *in this context*.
+        - Resolve vague/context-insensitive references such as:
+            - "this", "that", "above", "same as before"
+            - pronouns ("he", "she", "they", "it" referring to earlier entities)
+            - elliptical phrases ("same filter", "previous constraints", etc.)
+        - Output ONE single-line, explicit, simplified query that:
+            - can be understood without the earlier context
+            - includes all relevant constraints/filters/entities explicitly
+            - keeps the user's intention and domain
 
-    def summarize(self) -> List[Dict[str, str]]:
-        return [entry.__dict__ for entry in self.entries]
+        Rules:
+        - Do NOT output explanations.
+        - Do NOT mention that you used context.
+        - Do NOT label sections.
+        - Output ONLY the simplified query as plain text.
+    """).strip()
+
+    def __init__(
+        self,
+        api_key: str,
+        memory: Optional[ConversationMemory] = None,
+        model_name: str = "gemini-2.5-flash",
+    ):
+        genai.configure(api_key=api_key)
+        self.model = genai.GenerativeModel(model_name)
+        self.memory = memory or ConversationMemory()
+
+    def simplify(self, current_user_query: str) -> str:
+        """
+        Given the current user query, produce a context-aware simplified query.
+        """
+        context_text = self.memory.to_context_string()
+
+        user_prompt = textwrap.dedent(f"""
+            Conversation history (previous queries and answers):
+
+            {context_text if context_text else "[No previous turns]"}
+
+            Current user query:
+            {current_user_query}
+
+            Task:
+            Based on the above history and the current query, output a single, explicit, simplified query.
+        """).strip()
+
+        # For Gemini, we can just concatenate system + user into one prompt.
+        full_prompt = self.SYSTEM_PROMPT + "\n\n" + user_prompt
+
+        try:
+            response = self.model.generate_content(full_prompt)
+            simplified_query = (response.text or "").strip()
+            if not simplified_query:
+                return current_user_query
+            return simplified_query
+
+        except Exception as e:
+            print(f"Error calling Gemini API: {e}")
+            return current_user_query
+
+    def add_turn(self, user_query: str, assistant_response: str) -> None:
+        """
+        Add a turn to conversation memory.
+        """
+        self.memory.add_turn(user=user_query, assistant=assistant_response)
+
