@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from google import generativeai as genai
 
 from src.agents.consolidator import Consolidator, ConsolidatedOutput
-from src.agents.memory_block import MemoryAgent
+from src.agents.memory_agent import MemoryAgent
 from src.agents.question_cache import QuestionCache
 from src.agents.query_planner import PlannedQuery, QueryPlanner
 from src.agents.tool_router import ToolDecision, ToolRouter

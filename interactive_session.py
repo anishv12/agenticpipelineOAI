@@ -6,17 +6,44 @@ from rich.console import Console
 # Force load environment variables from .env file (override system env vars)
 import os
 from dotenv import load_dotenv
+
+# Build path to .env file (assuming it's in the same directory as this script)
+BASE_DIR = Path(__file__).parent
+env_path = BASE_DIR / ".env"
+
 if 'GEMINI_API_KEY' in os.environ:
     del os.environ['GEMINI_API_KEY']
-load_dotenv(override=True)
+
+# Load explicitly from the path
+load_dotenv(dotenv_path=env_path, override=True)
+
+# FORCE SET API KEY
+os.environ["GEMINI_API_KEY"] = "AIzaSyAlD02IjdSdaSnHS68wcV-uZjkJM4A6h10"
+
+# Fallback: Manually read .env if load_dotenv failed
+if not os.getenv("GEMINI_API_KEY"):
+    try:
+        with open(env_path, "r", encoding="utf-8") as f:
+            for line in f:
+                if line.strip().startswith("GEMINI_API_KEY="):
+                    key = line.strip().split("=", 1)[1].strip()
+                    os.environ["GEMINI_API_KEY"] = key
+                    break
+    except Exception as e:
+        print(f"Error manually loading .env: {e}")
 
 from src.agents.question_cache import QuestionCache
 from src.data.transcript_store import TranscriptRecord, TranscriptStore
 from src.pipeline import AgenticPipeline
 from src.tools.fast_fact import FastFactStore, FastFactTool
 from src.tools.cache import CacheTool
-from src.tools.evidence import EvidenceTool
+from src.tools.evidence_orthogonal import OrthogonalEvidenceRetriever
 from src.tools.fact import FactTool
+
+import sys
+# Force UTF-8 for Windows consoles
+sys.stdout.reconfigure(encoding='utf-8')
+sys.stderr.reconfigure(encoding='utf-8')
 
 console = Console()
 
@@ -26,11 +53,33 @@ def bootstrap_store(transcript_file: str | None) -> TranscriptStore:
     if transcript_file:
         store.load_jsonl(transcript_file)
         return store
-    default_path = Path("data/transcripts/transcripts.jsonl")
-    if default_path.exists():
-        store.load_jsonl(default_path)
-        return store
+        
+    # Try loading from the evidence metadata which contains the transcripts
+    evidence_path = BASE_DIR / "data/evidence/orthogonal/metadata_combined.json"
+    if evidence_path.exists():
+        import json
+        try:
+            with open(evidence_path, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+                # Convert list of dicts to TranscriptRecords
+                records = []
+                for item in data:
+                    # Map metadata fields to TranscriptRecord
+                    records.append(TranscriptRecord(
+                        call_id=item.get("transcript_id", "unknown"),
+                        transcript=f"{item.get('speaker', 'Unknown')}: {item.get('text', '')}",
+                        metadata={
+                            "domain": item.get("domain", ""),
+                            "intent": item.get("intent", "")
+                        }
+                    ))
+                store.add_records(records)
+                return store
+        except Exception as e:
+            console.print(f"[red]Error loading evidence metadata: {e}[/red]")
+
     # fallback synthetic record so the pipeline can run end-to-end
+    console.print("[yellow]Warning: Using synthetic fallback data (transcripts not found).[/yellow]")
     store.add_records(
         [
             TranscriptRecord(
@@ -58,13 +107,16 @@ def main() -> None:
     question_cache = QuestionCache()
     fast_fact_store = FastFactStore()
     
-    # Evidence tool uses RAG retriever with dedicated dataset
-    evidence_data_path = Path("data/evidence/proprocessed_20kdata.json")
+    # Evidence tool uses Orthogonal Retriever
+    evidence_vector_path = BASE_DIR / "data/evidence/orthogonal/turns_embeddings_combined.npy"
+    evidence_meta_path = BASE_DIR / "data/evidence/orthogonal/metadata_combined.json"
     
-    # Note: Removed numerical tool - numeric queries route to evidence/fact
     tools = {
-        "evidence": EvidenceTool(evidence_data_path),
-        "fact": FactTool(),  # CRAG-based fact tool with ChromaDB
+        "evidence": OrthogonalEvidenceRetriever(
+            vector_file=str(evidence_vector_path),
+            meta_file=str(evidence_meta_path)
+        ),
+        "fact": FactTool(store),  # CRAG-based fact tool with ChromaDB
         "cache": CacheTool(question_cache),
         "fast_fact": FastFactTool(fast_fact_store),
     }
@@ -74,6 +126,9 @@ def main() -> None:
         question_cache=question_cache,
         fast_fact_store=fast_fact_store,
     )
+    
+    key_status = "Found" if os.getenv("GEMINI_API_KEY") else "Missing"
+    console.print(f"[dim]API Key Status: {key_status}[/dim]")
     
     query_count = 0
     
@@ -96,19 +151,12 @@ def main() -> None:
         
         # Run pipeline
         console.print()
-        result = pipeline.run(user_query, verbose_tools=True)
+        with console.status("[bold green]Processing...[/bold green]", spinner="dots"):
+            result = pipeline.run(user_query)
         
         # Display answer
         console.rule("[bold]Answer[/bold]", style="blue")
         console.print(result["answer"])
-        
-        # Display evidence if available
-        if result.get("evidence"):
-            console.rule("[bold]Evidence[/bold]", style="blue")
-            for idx, ev in enumerate(result["evidence"], 1):
-                speaker = ev.get("speaker", "Unknown")
-                text = ev.get("text", "")
-                console.print(f"[cyan]{idx}. [{speaker}][/cyan] {text}")
         
         # Display session stats
         console.rule("[bold]Session Stats[/bold]", style="dim")

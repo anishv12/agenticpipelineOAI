@@ -1,7 +1,10 @@
+from __future__ import annotations
+
 from dataclasses import dataclass, field
 from typing import List, Optional, Any
 import textwrap
-import google.generativeai as genai
+
+from src.utils.llm_client import GeminiClient
 
 
 # -----------------------------
@@ -35,7 +38,6 @@ class ConversationMemory:
     def to_context_string(self) -> str:
         """
         Convert stored turns into a compact text block.
-        You can customize this format as needed.
         """
         lines = []
         for i, t in enumerate(self.turns, start=1):
@@ -111,13 +113,13 @@ class HierarchicalMemory:
 
     def __init__(
         self,
-        model: Any,
+        llm: GeminiClient,
         short_term_max_turns: int = 10,
         summary_every_n_turns: int = 8,
     ):
         self.short_term = ConversationMemory(max_turns=short_term_max_turns)
         self.episodic = EpisodicMemory()
-        self.model = model
+        self.llm = llm
         self.summary_every_n_turns = summary_every_n_turns
         self._turns_since_last_summary = 0
 
@@ -153,9 +155,8 @@ class HierarchicalMemory:
         """).strip()
 
         try:
-            response = self.model.generate_content(prompt)
-            summary_text = (getattr(response, "text", "") or "").strip()
-            if summary_text:
+            summary_text = self.llm.generate(prompt).strip()
+            if summary_text and "[Gemini Error" not in summary_text:
                 self.episodic.add_summary(summary_text)
                 # Strategy: keep a small tail of recent turns instead of wiping all
                 self.short_term.turns = self.short_term.turns[-3:]
@@ -189,15 +190,43 @@ class HierarchicalMemory:
             Short-term memory (recent turns):
             {short_term_block}
         """).strip()
+    
+    def to_context_string(self) -> str:
+        """
+        Compatibility method for Pipeline. 
+        Returns the full context string (Short + Long term).
+        """
+        # We don't have the query here, so we just return everything or a default view.
+        # Ideally, pipeline should pass query to to_context_string, but it doesn't currently.
+        # For now, we'll just return short-term + all episodes (or last few).
+        
+        recent_ctx = self.short_term.to_context_string()
+        
+        # Just dump all episodes for now if no query provided
+        if self.episodic.episodes:
+            parts = []
+            for ep in self.episodic.episodes[-3:]: # Last 3 episodes
+                parts.append(f"[Episode {ep.id}]\n{ep.summary}")
+            long_term_block = "\n\n".join(parts)
+        else:
+            long_term_block = "[No relevant long-term memories]"
+            
+        return textwrap.dedent(f"""
+            Long-term (episodic) memory:
+            {long_term_block}
+
+            Short-term memory (recent turns):
+            {recent_ctx}
+        """).strip()
 
 
 # -----------------------------
-# 4. Context-Aware Query Simplifier (Gemini 2.5 Flash + Hierarchical Memory)
+# 4. Memory Agent (formerly ContextAwareQuerySimplifier)
 # -----------------------------
 
-class ContextAwareQuerySimplifier:
+class MemoryAgent:
     """
-    Uses an LLM (Gemini 2.5 Flash) to simplify a user query based
+    Uses an LLM (Gemini) to simplify a user query based
     on hierarchical memory (short-term + episodic summaries).
     """
 
@@ -226,17 +255,13 @@ class ContextAwareQuerySimplifier:
 
     def __init__(
         self,
-        api_key: str,
+        llm: GeminiClient | None = None,
         memory: Optional[HierarchicalMemory] = None,
-        model_name: str = "gemini-2.5-flash",
     ):
-        genai.configure(api_key=api_key)
-        base_model = genai.GenerativeModel(model_name)
+        self.llm = llm or GeminiClient()
+        self.memory = memory or HierarchicalMemory(llm=self.llm)
 
-        self.model = base_model
-        self.memory = memory or HierarchicalMemory(model=base_model)
-
-    def simplify(self, current_user_query: str) -> str:
+    def simplify_query(self, current_user_query: str) -> str:
         """
         Given the current user query, produce a context-aware simplified query.
         """
@@ -258,9 +283,8 @@ class ContextAwareQuerySimplifier:
         full_prompt = self.SYSTEM_PROMPT + "\n\n" + user_prompt
 
         try:
-            response = self.model.generate_content(full_prompt)
-            simplified_query = (getattr(response, "text", "") or "").strip()
-            if not simplified_query:
+            simplified_query = self.llm.generate(full_prompt).strip()
+            if not simplified_query or "[Gemini Error" in simplified_query:
                 return current_user_query
             return simplified_query
 
@@ -268,9 +292,14 @@ class ContextAwareQuerySimplifier:
             print(f"Error calling Gemini API: {e}")
             return current_user_query
 
-    def add_turn(self, user_query: str, assistant_response: str) -> None:
+    def add_turn(self, user: str, assistant: str) -> None:
         """
         Add a turn to hierarchical memory.
         """
-        self.memory.add_turn(user=user_query, assistant=assistant_response)
-
+        self.memory.add_turn(user=user, assistant=assistant)
+    
+    def to_context_string(self) -> str:
+        """
+        Delegates to memory's to_context_string.
+        """
+        return self.memory.to_context_string()

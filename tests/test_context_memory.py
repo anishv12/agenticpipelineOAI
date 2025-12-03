@@ -4,7 +4,7 @@ import os
 # Add src to path
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
-os.environ["GEMINI_API_KEY"] = "AIzaSyBG-0agj2l6NxGyDGXU6QvCgfvDnjfQR7A"
+os.environ["GEMINI_API_KEY"] = "AIzaSyAlD02IjdSdaSnHS68wcV-uZjkJM4A6h10"
 
 from src.pipeline import AgenticPipeline
 from src.tools.fast_fact import FastFactStore, FastFactTool

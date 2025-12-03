@@ -18,6 +18,8 @@ class GeminiClient:
         if self.api_key:
             genai.configure(api_key=self.api_key)
             self.client = genai.GenerativeModel(model_name)
+        else:
+            print(f"Warning: GEMINI_API_KEY not found. GeminiClient will return stubs.")
 
     def generate(self, prompt: str) -> str:
         if not self.client:
