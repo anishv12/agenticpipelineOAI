@@ -1,0 +1,92 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Large Data Files
+data/causal_rag/*.npy
+data/causal_rag/*.json
+data/evidence/orthogonal/*.npy
+data/evidence/orthogonal/*.json
+data/evidence/cache/*.bin
+data/evidence/cache/*.npy
+data/evidence/cache/*.pkl
+data/fact/*.zip
+data/fact/chroma_db_local_bge/
+data/chroma_db_local_bge/
+data/transcripts/*.json
+data/transcripts/*.jsonl
+
+# Keep directory structure but ignore large files
+!data/causal_rag/.gitkeep
+!data/evidence/orthogonal/.gitkeep
+!data/evidence/cache/.gitkeep
+!data/fact/.gitkeep
+!data/transcripts/.gitkeep
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Generated files
+directory_tree.txt
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Large archives
+*.zip
+*.tar.gz
+*.rar
+
+# Temporary files
+*.tmp
+*.temp
