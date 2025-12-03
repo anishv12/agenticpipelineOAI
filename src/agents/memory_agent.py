@@ -1,11 +1,11 @@
 from dataclasses import dataclass, field
-from typing import List, Optional
+from typing import List, Optional, Any
 import textwrap
 import google.generativeai as genai
 
 
 # -----------------------------
-# 1. Conversation Memory
+# 1. Basic Turn + Short-Term Memory
 # -----------------------------
 
 @dataclass
@@ -29,6 +29,9 @@ class ConversationMemory:
         if len(self.turns) > self.max_turns:
             self.turns = self.turns[-self.max_turns:]
 
+    def clear(self) -> None:
+        self.turns.clear()
+
     def to_context_string(self) -> str:
         """
         Convert stored turns into a compact text block.
@@ -43,13 +46,159 @@ class ConversationMemory:
 
 
 # -----------------------------
-# 2. Context-Aware Query Simplifier (Gemini 2.5 Flash)
+# 2. Episodic (Long-Term) Memory
+# -----------------------------
+
+@dataclass
+class EpisodeSummary:
+    id: int
+    summary: str
+
+
+class EpisodicMemory:
+    """
+    Stores summaries of past conversation chunks.
+    You can later score them for relevance to the current query.
+    """
+
+    def __init__(self) -> None:
+        self.episodes: List[EpisodeSummary] = []
+        self._next_id: int = 1
+
+    def add_summary(self, summary_text: str) -> None:
+        ep = EpisodeSummary(id=self._next_id, summary=summary_text)
+        self._next_id += 1
+        self.episodes.append(ep)
+
+    def search(self, query: str, top_k: int = 3) -> List[EpisodeSummary]:
+        """
+        Very simple lexical relevance scoring.
+        Later you can replace this with embeddings.
+        """
+        if not self.episodes:
+            return []
+
+        query_tokens = set(query.lower().split())
+        scored: List[Any] = []
+
+        for ep in self.episodes:
+            text = ep.summary.lower()
+            score = sum(1 for tok in query_tokens if tok in text)
+            scored.append((score, ep))
+
+        # Sort by score desc, filter out zero matches
+        scored.sort(key=lambda x: x[0], reverse=True)
+        non_zero = [ep for score, ep in scored if score > 0]
+
+        return non_zero[:top_k]
+
+
+# -----------------------------
+# 3. Hierarchical Memory (Short-Term + Episodic)
+# -----------------------------
+
+class HierarchicalMemory:
+    """
+    Short-term memory = raw recent turns.
+    Long-term (episodic) memory = summaries of older chunks.
+
+    Workflow:
+    - Add each turn into short-term.
+    - Every `summary_every_n_turns`, summarize the short-term buffer
+      with the LLM and store that in episodic memory.
+    - Use both episodic (relevant summaries) and short-term for context.
+    """
+
+    def __init__(
+        self,
+        model: Any,
+        short_term_max_turns: int = 10,
+        summary_every_n_turns: int = 8,
+    ):
+        self.short_term = ConversationMemory(max_turns=short_term_max_turns)
+        self.episodic = EpisodicMemory()
+        self.model = model
+        self.summary_every_n_turns = summary_every_n_turns
+        self._turns_since_last_summary = 0
+
+    def add_turn(self, user: str, assistant: str) -> None:
+        self.short_term.add_turn(user, assistant)
+        self._turns_since_last_summary += 1
+
+        # When enough turns accumulate, summarize them into long-term memory
+        if self._turns_since_last_summary >= self.summary_every_n_turns:
+            self._summarize_short_term()
+            self._turns_since_last_summary = 0
+
+    def _summarize_short_term(self) -> None:
+        """
+        Use the LLM to summarize recent short-term memory into an episode.
+        Then clear (or partially clear) the short-term buffer.
+        """
+        recent_text = self.short_term.to_context_string()
+        if not recent_text.strip():
+            return
+
+        prompt = textwrap.dedent(f"""
+            You are summarizing a chunk of conversation for long-term memory.
+
+            Conversation chunk:
+            {recent_text}
+
+            Task:
+            - Produce a concise summary (3-6 bullet points or short paragraphs)
+              capturing the key facts, decisions, user preferences, and
+              important context that might be useful in future turns.
+            - Do NOT include unimportant small talk.
+        """).strip()
+
+        try:
+            response = self.model.generate_content(prompt)
+            summary_text = (getattr(response, "text", "") or "").strip()
+            if summary_text:
+                self.episodic.add_summary(summary_text)
+                # Strategy: keep a small tail of recent turns instead of wiping all
+                self.short_term.turns = self.short_term.turns[-3:]
+        except Exception as e:
+            print(f"Error summarizing short-term memory: {e}")
+            # If summarization fails, just keep the short-term as-is.
+
+    def build_context(self, current_query: str) -> str:
+        """
+        Build hierarchical context for the current query:
+        - relevant episodic summaries (long-term)
+        - recent short-term turns
+        """
+        recent_ctx = self.short_term.to_context_string()
+        relevant_eps = self.episodic.search(current_query, top_k=3)
+
+        if relevant_eps:
+            parts = []
+            for ep in relevant_eps:
+                parts.append(f"[Episode {ep.id}]\n{ep.summary}")
+            long_term_block = "\n\n".join(parts)
+        else:
+            long_term_block = "[No relevant long-term memories]"
+
+        short_term_block = recent_ctx if recent_ctx else "[No recent turns]"
+
+        return textwrap.dedent(f"""
+            Long-term (episodic) memory:
+            {long_term_block}
+
+            Short-term memory (recent turns):
+            {short_term_block}
+        """).strip()
+
+
+# -----------------------------
+# 4. Context-Aware Query Simplifier (Gemini 2.5 Flash + Hierarchical Memory)
 # -----------------------------
 
 class ContextAwareQuerySimplifier:
     """
     Uses an LLM (Gemini 2.5 Flash) to simplify a user query based
-    on previous Q&A context.
+    on hierarchical memory (short-term + episodic summaries).
     """
 
     SYSTEM_PROMPT = textwrap.dedent("""
@@ -78,37 +227,39 @@ class ContextAwareQuerySimplifier:
     def __init__(
         self,
         api_key: str,
-        memory: Optional[ConversationMemory] = None,
+        memory: Optional[HierarchicalMemory] = None,
         model_name: str = "gemini-2.5-flash",
     ):
         genai.configure(api_key=api_key)
-        self.model = genai.GenerativeModel(model_name)
-        self.memory = memory or ConversationMemory()
+        base_model = genai.GenerativeModel(model_name)
+
+        self.model = base_model
+        self.memory = memory or HierarchicalMemory(model=base_model)
 
     def simplify(self, current_user_query: str) -> str:
         """
         Given the current user query, produce a context-aware simplified query.
         """
-        context_text = self.memory.to_context_string()
+        context_text = self.memory.build_context(current_user_query)
 
         user_prompt = textwrap.dedent(f"""
-            Conversation history (previous queries and answers):
+            Conversation memory:
 
-            {context_text if context_text else "[No previous turns]"}
+            {context_text}
 
             Current user query:
             {current_user_query}
 
             Task:
-            Based on the above history and the current query, output a single, explicit, simplified query.
+            Based on the above memory and the current query, output a single,
+            explicit, simplified query.
         """).strip()
 
-        # For Gemini, we can just concatenate system + user into one prompt.
         full_prompt = self.SYSTEM_PROMPT + "\n\n" + user_prompt
 
         try:
             response = self.model.generate_content(full_prompt)
-            simplified_query = (response.text or "").strip()
+            simplified_query = (getattr(response, "text", "") or "").strip()
             if not simplified_query:
                 return current_user_query
             return simplified_query
@@ -119,7 +270,7 @@ class ContextAwareQuerySimplifier:
 
     def add_turn(self, user_query: str, assistant_response: str) -> None:
         """
-        Add a turn to conversation memory.
+        Add a turn to hierarchical memory.
         """
         self.memory.add_turn(user=user_query, assistant=assistant_response)
 
