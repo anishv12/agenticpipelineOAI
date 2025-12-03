@@ -11,7 +11,9 @@ class PlannedQuery:
 
 
 class QueryPlanner:
-    """Naive query decomposition placeholder."""
+    """
+    Naive query decomposition.
+    """
 
     def decompose(self, user_query: str) -> List[PlannedQuery]:
         if not user_query:

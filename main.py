@@ -17,7 +17,7 @@ from src.data.transcript_store import TranscriptRecord, TranscriptStore
 from src.pipeline import AgenticPipeline
 from src.tools.fast_fact import FastFactStore, FastFactTool
 from src.tools.cache import CacheTool
-from src.tools.evidence import EvidenceTool
+from src.tools.evidence_orthogonal import OrthogonalEvidenceRetriever
 from src.tools.fact import FactTool
 
 console = Console()
@@ -61,12 +61,11 @@ def main() -> None:
     evidence_meta_path = Path("data/evidence/orthogonal/metadata_combined.json")
     
     tools = {
-        "evidence": EvidenceTool(
-            data_path=evidence_meta_path.parent,  # For backward compatibility
-            vector_path=evidence_vector_path,
-            meta_path=evidence_meta_path
+        "evidence": OrthogonalEvidenceRetriever(
+            vector_file=str(evidence_vector_path),
+            meta_file=str(evidence_meta_path)
         ),
-        "fact": FactTool(),  # CRAG-based fact tool with ChromaDB
+        "fact": FactTool(store),  # CRAG-based fact tool with ChromaDB
         "cache": CacheTool(question_cache),
         "fast_fact": FastFactTool(fast_fact_store),
     }
@@ -75,7 +74,7 @@ def main() -> None:
         question_cache=question_cache,
         fast_fact_store=fast_fact_store,
     )
-    result = pipeline.run(args.query, verbose_tools=args.verbose_tools)
+    result = pipeline.run(args.query)
 
     console.rule("Answer")
     console.print(result["answer"])

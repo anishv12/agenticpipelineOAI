@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from google import generativeai as genai
 
 from src.agents.consolidator import Consolidator, ConsolidatedOutput
-from src.agents.memory_agent import MemoryAgent
+from src.agents.memory_block import MemoryAgent
 from src.agents.question_cache import QuestionCache
 from src.agents.query_planner import PlannedQuery, QueryPlanner
 from src.agents.tool_router import ToolDecision, ToolRouter
@@ -16,43 +16,7 @@ from src.tools.base import ToolInterface
 from src.tools.fast_fact import FastFactStore
 
 
-class GeminiClient:
-    """Lightweight wrapper around Gemini Pro 2.5 with graceful fallback."""
-
-    def __init__(self, model_name: str = "gemini-pro-2.5") -> None:
-        load_dotenv()
-        self.api_key = os.getenv("GEMINI_API_KEY")
-        self.model_name = model_name
-        self.client = None
-        if self.api_key:
-            genai.configure(api_key=self.api_key)
-            self.client = genai.GenerativeModel(model_name)
-
-    def generate(self, prompt: str) -> str:
-        if not self.client:
-            return f"[Gemini stub response]\n{prompt}"
-        response = self.client.generate_content(prompt)
-        return response.text or ""
-
-    def choose_tools(self, query: str, tool_descriptions: Dict[str, str]) -> List[str]:
-        """Ask Gemini which tools to invoke for the current query."""
-        if not tool_descriptions:
-            return []
-        catalog = "\n".join(f"- {name}: {desc}" for name, desc in tool_descriptions.items())
-        prompt = (
-            "System: You decide which tools to call for the user query. "
-            "Respond with a comma-separated list of tool names and nothing else.\n"
-            f"Available tools:\n{catalog}\n\n"
-            f"User query: {query}\n"
-            "Answer:"
-        )
-        raw = self.generate(prompt)
-        selections: List[str] = []
-        for token in raw.replace("\n", ",").split(","):
-            cleaned = token.strip().lower().strip("-• ")
-            if cleaned and cleaned in tool_descriptions:
-                selections.append(cleaned)
-        return selections
+from src.utils.llm_client import GeminiClient
 
 
 @dataclass
@@ -77,8 +41,9 @@ class AgenticPipeline:
         fast_fact_store: FastFactStore | None = None,
     ) -> None:
         self.tools = tools
-        self.planner = planner or QueryPlanner()
         self.llm = llm or GeminiClient()
+        self.memory = memory_agent or MemoryAgent(llm=self.llm)
+        self.planner = planner or QueryPlanner()
         self.question_cache = question_cache or QuestionCache()
         self.fast_fact_store = fast_fact_store or FastFactStore()
         tool_descriptions = {
@@ -91,58 +56,100 @@ class AgenticPipeline:
             tool_descriptions=tool_descriptions,
         )
         self.consolidator = consolidator or Consolidator()
-        self.memory = memory_agent or MemoryAgent()
 
     def run(self, user_query: str, max_rounds: int = 2) -> Dict[str, object]:
         telemetry = PipelineTelemetry()
         use_cache = self.question_cache.should_use_cache(user_query)
         has_fast_fact = self.fast_fact_store.has_match(user_query)
-        plans = self.planner.decompose(user_query)
+        
+        # 1. Simplify Query (Context-Awareness) using MemoryAgent
+        simplified_query = self.memory.simplify_query(user_query)
+        
+        # 2. Decompose (naive)
+        plans = self.planner.decompose(simplified_query)
         telemetry.plans = plans
 
         consolidated_chunks: List[str] = []
         consolidated_reasoning: List[str] = []
 
         for plan in plans:
-            round_idx = 0
+            current_query = plan.query
+            iteration = 0
             round_sufficient = False
-            while round_idx < max_rounds and not round_sufficient:
-                decisions = self.router.decide(plan.query)
-                if (
-                    use_cache
-                    and "cache" in self.tools
-                    and not any(dec.tool_name == "cache" for dec in decisions)
-                ):
-                    decisions.append(ToolDecision(tool_name="cache", rationale="forced follow-up cache"))
-                if (
-                    has_fast_fact
-                    and "fast_fact" in self.tools
-                    and not any(dec.tool_name == "fast_fact" for dec in decisions)
-                ):
-                    decisions.append(ToolDecision(tool_name="fast_fact", rationale="fast-fact match"))
-                telemetry.decisions.extend(decisions)
-                results = self.router.run_tools(plan.query, [d.tool_name for d in decisions])
-                for result in results:
-                    self.memory.store(plan.query, result)
-                consolidated = self.consolidator.merge(results)
-                telemetry.consolidation_rounds.append(consolidated)
-                consolidated_chunks.extend(consolidated.chunks)
-                consolidated_reasoning.extend(consolidated.reasoning)
-                round_sufficient = consolidated.sufficient
-                if not round_sufficient:
-                    # ensure fact tool is attempted next
-                    if not any(dec.tool_name == "fact" for dec in decisions):
-                        fallback_results = self.router.run_tools(plan.query, ["fact"])
-                        for result in fallback_results:
-                            self.memory.store(plan.query, result)
-                        consolidated = self.consolidator.merge(fallback_results)
-                        telemetry.consolidation_rounds.append(consolidated)
-                        consolidated_chunks.extend(consolidated.chunks)
-                        consolidated_reasoning.extend(consolidated.reasoning)
-                        round_sufficient = consolidated.sufficient
-                round_idx += 1
+            
+            # Keep track of all chunks collected for this plan
+            collected_chunks: List[str] = []
+            
+            while iteration < max_rounds and not round_sufficient:
+                # 1. Check Fast Fact first (for refined query or initial)
+                # We search for chunks relevant to the current (possibly refined) query
+                cached_chunks = self.fast_fact_store.search(current_query)
+                if cached_chunks:
+                    # If we found relevant chunks in cache, add them and re-assess
+                    # We don't increment iteration here necessarily, or maybe we do to prevent infinite cache loops
+                    # But if cache hits, we might avoid calling tools.
+                    # Let's treat cache hit as a "step".
+                    new_from_cache = [c for c in cached_chunks if c not in collected_chunks]
+                    if new_from_cache:
+                        collected_chunks.extend(new_from_cache)
+                        telemetry.decisions.append(ToolDecision(tool_name="fast_fact", rationale="cache hit"))
+                        
+                        # Assess sufficiency after cache hit
+                        round_sufficient, refined_query = self.consolidator.assess_sufficiency(
+                            plan.query, collected_chunks, self.llm
+                        )
+                        if round_sufficient:
+                            break
+                        if refined_query:
+                            current_query = refined_query
+                        iteration += 1
+                        continue
 
-        telemetry.memory_snapshots = self.memory.summarize()
+                # 2. If not sufficient from cache, use Router
+                decisions = self.router.decide(current_query)
+                telemetry.decisions.extend(decisions)
+                
+                # Execute tools
+                results = self.router.run_tools(current_query, [d.tool_name for d in decisions])
+                
+                # 3. Store in Fast Fact immediately
+                new_chunks = []
+                for result in results:
+                    # Log to conversation memory
+                    self.memory.add_turn(user=current_query, assistant=str(result))
+                    for chunk in result.chunks:
+                        new_chunks.append(chunk.transcript)
+                
+                if new_chunks:
+                    self.fast_fact_store.add_chunks(new_chunks, metadata={"query": current_query})
+                    collected_chunks.extend(new_chunks)
+
+                # 4. Assess Sufficiency
+                # We check if ALL collected chunks answer the ORIGINAL plan query
+                # But we use the refined query for the next search
+                round_sufficient, refined_query = self.consolidator.assess_sufficiency(
+                    plan.query, collected_chunks, self.llm
+                )
+                
+                # Create a snapshot for telemetry
+                telemetry.consolidation_rounds.append(
+                    ConsolidatedOutput(chunks=collected_chunks[:], reasoning=[f"Iter {iteration}: {current_query}"], sufficient=round_sufficient)
+                )
+                
+                if round_sufficient:
+                    break
+                
+                # 5. Prepare for next iteration
+                if refined_query:
+                    current_query = refined_query
+                
+                iteration += 1
+
+            consolidated_chunks.extend(collected_chunks)
+
+        # Store memory context as a single snapshot
+        memory_context = self.memory.to_context_string()
+        telemetry.memory_snapshots = [{"context": memory_context}] if memory_context else []
         telemetry.cache_summary = self.question_cache.summary()
         final_context = "\n".join(consolidated_chunks) or "No supporting chunks found."
         reasoning_section = "\n".join(consolidated_reasoning)

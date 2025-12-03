@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List
+from typing import List, Tuple, Optional
 
 from src.tools.base import ToolResult
+from src.utils.llm_client import GeminiClient
 
 
 @dataclass
@@ -32,3 +33,34 @@ class Consolidator:
                 chunk_texts.append(chunk.transcript)
         sufficient = len(chunk_texts) >= self.sufficiency_threshold
         return ConsolidatedOutput(chunks=chunk_texts, reasoning=reasoning, sufficient=sufficient)
+
+    def assess_sufficiency(
+        self, query: str, chunks: List[str], llm: GeminiClient
+    ) -> Tuple[bool, str]:
+        """
+        Uses LLM to check if the gathered chunks are sufficient to answer the query.
+        Returns (is_sufficient, refined_query).
+        If not sufficient, refined_query contains the missing information to search for.
+        """
+        if not chunks:
+            return False, query
+
+        context = "\n\n".join(chunks)
+        prompt = (
+            "System: You are a critical analyst. Determine if the provided context is sufficient "
+            "to fully answer the user's query.\n"
+            "If YES, respond with exactly 'SUFFICIENT'.\n"
+            "If NO, respond with a concise search query to find the MISSING information.\n\n"
+            f"User Query: {query}\n\n"
+            f"Context:\n{context}\n\n"
+            "Answer:"
+        )
+        
+        response = llm.generate(prompt).strip()
+        
+        if "SUFFICIENT" in response.upper():
+            return True, ""
+        
+        # If not sufficient, the response is the refined query
+        refined_query = response.replace("Search for:", "").strip()
+        return False, refined_query
