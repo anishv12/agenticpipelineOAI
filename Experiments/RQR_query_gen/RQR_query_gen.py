@@ -11,7 +11,7 @@ from groq import Groq
 from difflib import SequenceMatcher
 
 # Set your key here
-key=os.getenv("GROQ_API_KEY")
+key=os.getenv("GEMINI_API_KEY")
 
 # ==========================================
 # 1. IL COMPONENTS (VALIDATOR & OPTIMIZER)

@@ -1,0 +1,14 @@
+# Requirements for rag-baseline.py (Baseline RAG pipeline)
+# Use CPU variants if you don't have a GPU. Some packages (torch, faiss) are platform
+# and Python-version sensitive; prefer wheels from the projects or use conda where needed.
+
+numpy>=1.24
+faiss-cpu>=1.7.4    # or faiss-gpu if you have GPU and matching CUDA
+python-dotenv>=1.0.0
+sentence-transformers>=2.2.2
+torch>=2.0.0
+google-genai>=0.8.0
+ijson>=3.2.0        # optional: streaming JSON parsing for large files
+
+# Optional / dev
+tqdm>=4.64.0

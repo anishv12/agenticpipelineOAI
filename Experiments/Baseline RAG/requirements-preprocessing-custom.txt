@@ -1,0 +1,22 @@
+# Preprocessing (GPU-accelerated) requirements for `preprocessing-custom.py`
+# NOTE: This preprocessing script is written for an NVIDIA GPU + RAPIDS environment.
+# Many GPU packages (CuPy, cuML, faiss-gpu) are platform / CUDA-version specific and are
+# typically installed via `conda` from the RAPIDS and NVIDIA channels. See README.md for
+# exact installation commands.
+
+numpy>=1.24
+torch>=2.0.0
+sentence-transformers>=2.2.2
+tqdm>=4.64
+python-dotenv>=1.0
+
+# The GPU stack (install via conda, see README):
+# cupy-cuda11x   # replace x with your CUDA minor version (e.g. cupy-cuda11x or cupy-cuda12x)
+# cuml (RAPIDS cuML)
+# faiss-gpu
+
+# Optional / CPU fallback packages (if you adapt script to run on CPU):
+# faiss-cpu
+# hdbscan
+# scikit-learn
+# pandas
