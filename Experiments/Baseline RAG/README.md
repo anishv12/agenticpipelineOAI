@@ -114,5 +114,3 @@ Optional improvements (I can implement)
 - Streaming/mmap loading to support large indices without OOM.
 - Add a `--use-api-embeddings` fallback to call GenAI embeddings (avoid installing torch locally).
 - Add CLI flags (`--indices-dir`, `--batch-size`, `--embedding-model`) using `argparse` so you don't need to edit the script.
-
-If you want, I can apply any of the above improvements (streaming, CLI, hosted embeddings). Tell me which and I'll implement it.

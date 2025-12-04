@@ -157,10 +157,3 @@ Embeddings saved in `span_index.npy` must align (same ordering) and be float32.
 - The code is intentionally modular: you can replace `EmbeddingIndex` with an external vector DB (Milvus, Pinecone, Weaviate) by providing an object with `.search(query, top_k)`.
 
 ---
-
-If you want, I can:
-- add a `--test` mode to create a tiny sample `dataset` and run the script as a smoke-test,
-- implement streaming/mmap loading to make the script robust for medium machines,
-- add a CLI flag to use GenAI-hosted embeddings as a fallback.
-
-Tell me which of those you'd like and I'll apply it.
