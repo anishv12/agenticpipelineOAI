@@ -54,29 +54,36 @@ def bootstrap_store(transcript_file: str | None) -> TranscriptStore:
         store.load_jsonl(transcript_file)
         return store
         
-    # Try loading from the evidence metadata which contains the transcripts
-    evidence_path = BASE_DIR / "data/evidence/orthogonal/metadata_combined.json"
-    if evidence_path.exists():
+    # Try loading from the new corrected transcripts file
+    transcript_path = BASE_DIR / "data/transcripts/final_transcripts_domain_corrected.json"
+    if transcript_path.exists():
         import json
         try:
-            with open(evidence_path, 'r', encoding='utf-8') as f:
+            with open(transcript_path, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-                # Convert list of dicts to TranscriptRecords
                 records = []
-                for item in data:
-                    # Map metadata fields to TranscriptRecord
-                    records.append(TranscriptRecord(
-                        call_id=item.get("transcript_id", "unknown"),
-                        transcript=f"{item.get('speaker', 'Unknown')}: {item.get('text', '')}",
-                        metadata={
-                            "domain": item.get("domain", ""),
-                            "intent": item.get("intent", "")
-                        }
-                    ))
+                for call in data:
+                    call_id = call.get("transcript_id", "unknown")
+                    base_meta = {
+                        "domain": call.get("domain", ""),
+                        "intent": call.get("intent", ""),
+                        "reason": call.get("reason_for_call", "")
+                    }
+                    # Flatten conversation into turns
+                    for turn in call.get("conversation", []):
+                        records.append(TranscriptRecord(
+                            call_id=call_id,
+                            transcript=f"{turn.get('speaker', 'Unknown')}: {turn.get('text', '')}",
+                            metadata=base_meta
+                        ))
                 store.add_records(records)
+                console.print(f"[green]Loaded {len(records)} turns from {transcript_path.name}[/green]")
                 return store
         except Exception as e:
-            console.print(f"[red]Error loading evidence metadata: {e}[/red]")
+            console.print(f"[red]Error loading transcripts: {e}[/red]")
+
+    # Fallback to evidence metadata if the above fails
+    evidence_path = BASE_DIR / "data/evidence/orthogonal/metadata_combined.json"
 
     # fallback synthetic record so the pipeline can run end-to-end
     console.print("[yellow]Warning: Using synthetic fallback data (transcripts not found).[/yellow]")
