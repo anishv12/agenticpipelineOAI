@@ -26,19 +26,25 @@ This project implements an **agentic retrieval pipeline** specifically designed 
 
 ```mermaid
 graph TB
-    User[User Query] --> Router[Tool Router<br/>LLM + Heuristic]
-    Router --> Evidence[Evidence Tool<br/>Orthogonal Analysis]
-    Router --> Fact[Fact Tool<br/>CRAG Pipeline]
-    Router --> Cache[Cache Tool<br/>Session Context]
-    Router --> FastFact[Fast Fact Tool<br/>Prior Answers]
+    User[User Query] --> Memory[Memory Agent<br/>Context & Simplification]
+    Memory --> Planner[Query Planner<br/>Decomposition]
+    Planner --> LoopStart{Iterative Loop}
     
-    Evidence --> Consolidator[Consolidator]
+    LoopStart --> FastFact[Fast Fact Store<br/>Cache Check]
+    FastFact -- Hit --> Consolidator
+    FastFact -- Miss --> Router[Tool Router]
+    
+    Router --> Evidence[Orthogonal Evidence<br/>Retriever]
+    Router --> Fact[Fact Tool<br/>CRAG]
+    
+    Evidence --> Consolidator[Consolidator<br/>Sufficiency Check]
     Fact --> Consolidator
-    Cache --> Consolidator
-    FastFact --> Consolidator
     
-    Consolidator --> Gemini[Gemini 2.5 Pro<br/>Final Answer]
-    Gemini --> Output[Structured JSON<br/>Answer + Evidence]
+    Consolidator -- Insufficient --> Refine[Refine Query]
+    Refine --> LoopStart
+    
+    Consolidator -- Sufficient --> Generator[Gemini 2.5 Pro<br/>Final Answer]
+    Generator --> Output[Structured Output]
 ```
 
 ---
@@ -49,34 +55,32 @@ graph TB
 agenticpipelineOAI-1/
 ├── main.py                   # CLI entry point
 ├── app.py                    # Gradio web interface
-├── interactive_session.py    # Interactive multi-turn mode
+├── app_streamlit.py          # Streamlit web interface (Recommended)
+├── interactive_session.py    # Interactive multi-turn mode (Terminal)
 ├── requirements.txt          # Python dependencies
 │
 ├── src/                      # Source code
 │   ├── pipeline.py           # Main orchestrator
-│   ├── agents/               # Agent components (5 files)
+│   ├── agents/               # Agent components
 │   │   ├── tool_router.py    # Tool selection
 │   │   ├── consolidator.py   # Result merging
 │   │   ├── query_planner.py  # Query decomposition
 │   │   ├── question_cache.py # Session caching
-│   │   └── memory_agent.py   # Memory management
-│   └── tools/                # Tool implementations (12 files)
-│       ├── evidence.py       # Orthogonal evidence retrieval
-│       ├── fact.py           # CRAG-based fact extraction
-│       ├── causal_rag_evidence.py  # Causal analysis (NEW)
+│   │   └── memory_agent.py   # Memory management & Query Simplification
+│   └── tools/                # Tool implementations
+│       ├── evidence_orthogonal.py # Orthogonal evidence retrieval (Primary)
+│       ├── fact.py           # Fact extraction
 │       ├── cache.py          # Session cache
 │       └── fast_fact.py      # Fast fact lookup
 │
 ├── data/                     # Data organized by use case
-│   ├── causal_rag/           # Causal RAG indices
-│   ├── evidence/             # Evidence retrieval data
-│   ├── fact/                 # ChromaDB for facts
+│   ├── evidence/             # Evidence retrieval data (Orthogonal embeddings)
 │   └── transcripts/          # Call transcripts
 │
-├── tests/                    # Test suite (11 files)
-├── scripts/                  # Utility scripts (7 files)
-├── notebooks/                # Jupyter notebooks (7 files)
-└── docs/                     # Documentation (8 files)
+├── tests/                    # Test suite
+├── scripts/                  # Utility scripts
+├── notebooks/                # Jupyter notebooks
+└── docs/                     # Documentation
 ```
 
 See [`docs/DIRECTORY_STRUCTURE.md`](docs/DIRECTORY_STRUCTURE.md) for complete structure.
@@ -109,24 +113,30 @@ GEMINI_API_KEY=your_gemini_api_key_here
 
 ### 3. Run the Pipeline
 
-#### CLI Mode
+#### Interactive Terminal Session (Recommended for Testing)
+Run the interactive session directly in your terminal. This mode supports multi-turn conversations and live logging.
+
 ```bash
-python main.py --query "Why did customers cancel their subscriptions?"
+python interactive_session.py
 ```
 
-#### With Verbose Tool Selection
+#### Streamlit Web Interface
+A modern, chat-based web interface with sidebar logs.
+
 ```bash
-python main.py --query "What are the billing issues?" --verbose-tools
+python -m streamlit run app_streamlit.py
 ```
 
-#### Web Interface (Gradio)
+#### Gradio Web Interface
+Legacy web interface.
+
 ```bash
 python app.py
 ```
 
-#### Interactive Session
+#### CLI Single Query
 ```bash
-python interactive_session.py
+python main.py --query "Why did customers cancel their subscriptions?"
 ```
 
 ---
