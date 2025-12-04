@@ -1,4 +1,3 @@
-````markdown
 # Evaluation Pipeline
 
 A modular Python pipeline for evaluating model outputs using RAGAS + LettuceDetect metrics and LLM-as-Judge comparative analysis.
