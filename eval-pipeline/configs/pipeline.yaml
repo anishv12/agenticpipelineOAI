@@ -1,0 +1,25 @@
+# Evaluation Pipeline Configuration
+# Place this file at: configs/pipeline.yaml
+
+# Input/Output paths
+input_path: data/new_resp.csv
+output_dir: results/
+
+# Column detection settings
+model_prefix: "Model"  # Used to identify model columns (case-insensitive substring match)
+
+# Subsystem toggles - set to false to disable a subsystem
+enable_ragas: true
+enable_lettuce: true
+enable_llm_judge: true
+
+# Debug settings
+enable_debug_samples: false
+debug_ids: []  # List of row IDs to output detailed debug info, e.g., ["id_001", "id_042"]
+
+# Gemini fallback for context parsing
+gemini_fallback_enabled: true
+gemini_api_key_env: "GEMINI_API_KEY"  # Environment variable name (not the actual key)
+
+# Logging
+log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR

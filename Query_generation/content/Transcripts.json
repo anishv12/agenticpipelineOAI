@@ -1,0 +1,1508 @@
+[
+  {
+    "transcript_id": "4145aaa3-0d40-48ea-8327-b371f934af0b",
+    "time_of_interaction": "2025-11-08 15:33:00",
+    "domain": "Insurance",
+    "intent": "Competitor comparison",
+    "reason_for_call": "Gabriel is seeking to compare auto insurance pricing and coverage between AetnaCare and UnitedCare.",
+    "conversation": [
+      {
+        "speaker": "Sarah Johnson",
+        "text": "thank you for calling aetnacare this is sarah johnson how can i assist you today"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "hi sarah i\u2019m gabriel um i\u2019m looking to you know compare auto insurance pricing and coverage between aetnacare and uh unitedcare"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "sure gabriel i\u2019d be happy to help with that what specific pricing or coverage details are you interested in"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "well i'm mainly i\u2019m curious about um how aetnacare\u2019s auto insurance pricing stacks up against unitedcare"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "i can assist with that um just to clarify are you looking for uh any specific tiers or standard policies"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "i\u2019m interested in your premier platinum plan actually"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "great choice the premier platinum offers high coverage limits and um a medium deductible would you like to know the pricing details"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "yes please but how does it compare to unitedcare"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "um let\u2019s see aetnacare\u2019s premier platinum plan is typically priced lower than unitedcare\u2019s comparable plan"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "lower that's interest ing but why"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "um well we focus on providing more value uh with higher coverage limits and you know additional benefits that might not be included in their plans"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "i see so um if i were to upgrade can you go over the tiers again"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "sure we have bronze silver gold and there's the premier platinum plan you're looking at which is a um platinum tier of course"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "right and what about the coverage limits"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "the premier platinum has high coverage limits so essentially you\u2019ll be well protected"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "so no objections with your pricing then"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "exactly no objections triggered by our pricing when compared to unitedcare based on what i\u2019ve seen"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "that\u2019s reassuring um what do you think causes those objections then"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "usually you know it's about personal experiences or hidden fees in the contracts but here we try to be as transparent as possible"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "hmm that\u2019s good to hear now um if i wanted to switch from unitedcare to aetnacare how does that work"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "um we have a straightforward process for switching you\u2019d just need to provide your current policy details and we\u2019ll guide you through the steps"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "okay does that include any penalties or fees"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "not typically but it can depend on what uh unitedcare\u2019s exit clauses are in your policy"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "got it so if i switch what kind of document do i need"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "um mostly it would be your current policy document and any uh identification for verification"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "right right and um what about the claims process how does that look"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "claims here can be filed online or via phone and we make it real quick um generally it resolves faster with higher tier plans"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "that sounds efficient how uh does customer satisfaction tie into all this"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "interestingly we\u2019ve found that um with more lexical diversity in communication customer satisfaction tends to um not correlate significantly"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "hmm that's unexpected could it be about personal service then"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "yes definitely customer service can sometimes um mean more than just words"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "makes sense so how quickly can i get a quote"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "i can provide a quote for the premier platinum plan um within minutes right here i mean"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "cool what about payment options"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "we offer various options either monthly or annually um which would also affect your premiums based on the tier you choose"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "okay let\u2019s say i go with monthly would that increase my premiums"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "usually yes monthly payments can be higher due to um administrative costs but often still fit within budget for most"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "fair enough honestly i\u2019m leaning towards aetnacare after hearing all this"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "that\u2019s great to hear gabriel i can help you set everything up if you\u2019re ready"
+      },
+      {
+        "speaker": "Gabriel Long",
+        "text": "let\u2019s do it thanks for your help sarah"
+      },
+      {
+        "speaker": "Sarah Johnson",
+        "text": "you\u2019re welcome let\u2019s get started with the setup now"
+      }
+    ]
+  },
+  {
+    "transcript_id": "e17cde65-ffc4-4f47-825d-3704d515fb5d",
+    "time_of_interaction": "2025-11-08 13:06:00",
+    "domain": "Retail",
+    "intent": "Delivery Delays",
+    "reason_for_call": "Customer Riley Hernandez called to address delays in the shipment of their order from ShopSquare.",
+    "conversation": [
+      {
+        "speaker": "Agent",
+        "text": "thank you for calling shopsquare this is michael roberts how can i assist you today"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hi michael this is riley hernandez i'm calling about a delay with my order"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i\u2019m sorry to hear that riley could you please provide me with your order id"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yeah it\u2019s ord 2789 452 it was supposed to a arrive a few days ago"
+      },
+      {
+        "speaker": "Agent",
+        "text": "let me check that for you one moment please um looks like your package is currently marked as in transit but delayed by the carrier fedex"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that\u2019s frustrating i kinda had plans for this item it\u2019s really late now"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand that must be really inconvenient what was the expected delivery date that you received"
+      },
+      {
+        "speaker": "Customer",
+        "text": "it was supposed to be here last friday and now it\u2019s it\u2019s wednesday already"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes i completely see why you\u2019re upset i would be as well have you made any plans around that delivery"
+      },
+      {
+        "speaker": "Customer",
+        "text": "well yeah i had friends coming over for my new home appliances and now they'll need to reschedule everythinging"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i see um let me see if there\u2019s anything i can do to help expedite this"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i really hope so you know i usually compare shopsquare's delivery to amazon and i just expect things to be quicker"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i get that and thank you for being such a loyal gold tier customer riley you definitely deserve better service"
+      },
+      {
+        "speaker": "Customer",
+        "text": "right so um what can you do any options for this"
+      },
+      {
+        "speaker": "Agent",
+        "text": "alright i can offer you a partial partial refund to your original payment method that might help right"
+      },
+      {
+        "speaker": "Customer",
+        "text": "a partial refund does that even cover much of the hassle"
+      },
+      {
+        "speaker": "Agent",
+        "text": "it\u2019s something but also i can offer you free expedited shipping on your next purchase as a goodwill gesture"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay i appreciate that but can we maybe avoid this happening again"
+      },
+      {
+        "speaker": "Agent",
+        "text": "absolutely i\u2019ll make a note in your account and we will keep an eye on your orders for the future"
+      },
+      {
+        "speaker": "Customer",
+        "text": "thank you though i wonder if promotions like that would even shift outcomes for customers like me y\u2019know"
+      },
+      {
+        "speaker": "Agent",
+        "text": "good point uh i don\u2019t think it typically um changes much without actual discounts"
+      },
+      {
+        "speaker": "Customer",
+        "text": "exactly cause right now i just expect to get what i paid for on time"
+      },
+      {
+        "speaker": "Agent",
+        "text": "sure let\u2019s check on the delivery status again and i\u2019ll do my best to find out if there\u2019s an estimated time"
+      },
+      {
+        "speaker": "Customer",
+        "text": "please do i need to know how to plan this kind of uncertainty is tough"
+      },
+      {
+        "speaker": "Agent",
+        "text": "can you hold for one more moment i\u2019ll um see if i can get an update from fedex directly"
+      },
+      {
+        "speaker": "Customer",
+        "text": "sure but can you also confirm my email i want all updates sent there"
+      },
+      {
+        "speaker": "Agent",
+        "text": "of course can you provide your email address once more"
+      },
+      {
+        "speaker": "Customer",
+        "text": "it\u2019s riley hernandez at example dot com"
+      },
+      {
+        "speaker": "Agent",
+        "text": "great don\u2019t worry i\u2019ll ensure you receive all updates there back to your order"
+      },
+      {
+        "speaker": "Customer",
+        "text": "thanks michael i just need this to be right please"
+      }
+    ]
+  },
+  {
+    "transcript_id": "17b9534b-0733-4d1b-a204-04b8a21644ea",
+    "time_of_interaction": "2025-11-08 11:23:00",
+    "domain": "Banking",
+    "intent": "Fraud Alerts",
+    "reason_for_call": "Riley called Civic Trust to report suspicious activity and seek reassurance regarding fraud protection measures.",
+    "conversation": [
+      {
+        "speaker": "Agent",
+        "text": "thank you for calling civic trust this is ethan clark how can i assist you today"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hi ethan this is riley watson like i noticed some suspicious activity on my account"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i'm sorry to hear that riley can you tell me uh more about the activity"
+      },
+      {
+        "speaker": "Customer",
+        "text": "um i just saw a transaction that like doesn't look right uh in the fifty to two hundred dollar range and i'm really worried"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand how alarming that must be let's take care of this can you confirm your account id for me"
+      },
+      {
+        "speaker": "Customer",
+        "text": "uh it's acct 84273910"
+      },
+      {
+        "speaker": "Agent",
+        "text": "thank you riley i\u2019m pulling up your current account now just a moment"
+      },
+      {
+        "speaker": "Customer",
+        "text": "right i just i don\u2019t want any unauthorized transactions to go through"
+      },
+      {
+        "speaker": "Agent",
+        "text": "absolutely we'll address that right away i assure you we\u2019ll create a case for this immediately"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay but how long is that going to um uhh take"
+      },
+      {
+        "speaker": "Agent",
+        "text": "great question we aim to perform a fraud review within twenty four to forty eight hours you\u2019ll also receive a status email by the end of today"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that does help but still i mean how do i know these things aren\u2019t getting through"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand your concern riley it's important to feel secure we'll monitor those transactions closely during the review"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i compared your services with chase and you know they seem to handle fraud claims faster"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i see what you mean and i um really appreciate your patience at civic trust we value your trust and will expedite the review as swiftly as possible"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay but can you tell me more about the fraud protection on uh my visa card"
+      },
+      {
+        "speaker": "Agent",
+        "text": "of course our fraud protection includes transaction alerts and you can also enable additional monitoring features for your visa card"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that sounds good but i\u2019m just really worried it\u2019ll you know happen again"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i completely understand it's frustrating to deal with this i believe but you're doing the right thing by contacting us it really helps to act fast"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yeah i guess that\u2019s true how long do people usually stay on the line when they\u2019re like frustrated like me"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i've seen that frustrated customers sometimes stay engaged for a shorter period before escalating especially if they don't feel reassured"
+      },
+      {
+        "speaker": "Customer",
+        "text": "right totally makes sense and i appreciate you acknowledging that but faster acknowledgment you know helps too right"
+      },
+      {
+        "speaker": "Agent",
+        "text": "definitely quick acknowledgment has shown to you know increase engagement and can help reduce escalation"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that's good to know so if i see more issues should i report them again"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes please do report anything suspicious we want to keep your checking account safe"
+      },
+      {
+        "speaker": "Customer",
+        "text": "sure i will and i guess if i\u2019m really unhappy i could go back to chaser"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand that feeling but let\u2019s work together to ensure you\u2019re satisfied and secure with civic trust"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay that sounds fair so when can i expect the email"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you'll have it by the end of the day today riley i\u2019ll make sure it outlines the next steps well"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that\u2019s reassuring ethan thank you for your um help"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you\u2019re welcome riley thank you for your trust we\u2019re here for you"
+      },
+      {
+        "speaker": "Customer",
+        "text": "great i really appreciate your support"
+      },
+      {
+        "speaker": "Agent",
+        "text": "of course and don\u2019t hesitate to reach out if you ahh have further questions"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i won\u2019t thank you again um for everything"
+      },
+      {
+        "speaker": "Agent",
+        "text": "thank you riley have a great day ahead"
+      },
+      {
+        "speaker": "Customer",
+        "text": "you too goodbye"
+      },
+      {
+        "speaker": "Agent",
+        "text": "goodbye"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hangs up"
+      }
+    ]
+  },
+  {
+    "transcript_id": "e5692789-6328-4b35-928d-d5877433f8d1",
+    "time_of_interaction": "2025-11-10 09:09:00",
+    "domain": "Retail",
+    "intent": "Product Feedback",
+    "reason_for_call": "Customer dissatisfaction with feedback channels at ShopSquare; seeks solutions and clarification.",
+    "conversation": [
+      {
+        "speaker": "Agent",
+        "text": "thank you for calling shop square uh this is james o'connor how can i assist you today"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hi james this is mason richardson i'm really um dissatisfied with how my feedback has been handled recently"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i'm sorry to hear that mason um could you explain what specific feedback you're you know referring to"
+      },
+      {
+        "speaker": "Customer",
+        "text": "sure i\u2019ve tried giving feedback like in store but it feels like it just gets ignored it\u2019s really frustrating"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand that sounds frustrating so uh you shared your thoughts right in store"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes exactly and i think it's really um frustrating when feedback isn\u2019t acted upon it\u2019s like why bother right"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i can imagine how that feels have you thought about uh submitting feedback online or maybe calling customer service"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i um have but i don\u2019t see the point if no one listens i guess i've lost faith in the process you know"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i see just so i\u2019m absolutely clear you're saying that um the in store feedback was ignored right"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes right and like compared to loft mart they handle feedback so much better"
+      },
+      {
+        "speaker": "Agent",
+        "text": "that\u2019s very helpful to know can you maybe share specific instances where your feedback you know wasn\u2019t addressed"
+      },
+      {
+        "speaker": "Customer",
+        "text": "well last month i mentioned an issue um like with the product and nothing nothing was done"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i apologize for that mason so your experience suggests that uhm in store interactions yeah were not effective for you"
+      },
+      {
+        "speaker": "Customer",
+        "text": "exactly it\u2019s just um long explanations that lead to drop offs in my trust"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand so you prefer a more straightforward approach i mean right"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes please just keep it to the point"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i\u2019ll make note of that did you find any of the feedback channels satisfactory at all"
+      },
+      {
+        "speaker": "Customer",
+        "text": "not really it's like the um in store option is the most tangible but it just feels ignored now"
+      },
+      {
+        "speaker": "Agent",
+        "text": "got it you feel that the in store feedback should really be um prioritized very understandable"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes that\u2019s all i'm asking for if there are issues let me know i\u2019m definitely heard"
+      },
+      {
+        "speaker": "Agent",
+        "text": "that makes a lot of sense um is there anything else uh you think would improve this process"
+      },
+      {
+        "speaker": "Customer",
+        "text": "honestly i just wish i got some sort of like communication back like uh acknowledgment"
+      },
+      {
+        "speaker": "Agent",
+        "text": "that's a valid point it\u2019s crucial to feel heard we um we\u2019re working on improving our feedback system"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i hope so because right now it just feels um dismissive like am i even you know making a difference"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i\u2019m truly sorry to hear that your feedback is very important and i want to assure you we are taking steps to change"
+      },
+      {
+        "speaker": "Customer",
+        "text": "well if i\u2019m being told it's gonna change i\u2019ll take that as a um good sign"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i appreciate that would you consider providing more detailed feedback online like after our call"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes but i\u2019m expecting some real changes you know"
+      },
+      {
+        "speaker": "Agent",
+        "text": "absolutely mason i\u2019ll ensure we escalate your concerns about the in store feedback immediately"
+      },
+      {
+        "speaker": "Customer",
+        "text": "thank you and um just to be clear do you think this will really lead to improvements you know"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes we\u2019re committed to enhancing our service your um experience is key in that"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i hope so james i really do hope so"
+      },
+      {
+        "speaker": "Agent",
+        "text": "thank you for your patience today mason please feel free to reach out anytime i'm here to help"
+      }
+    ]
+  },
+  {
+    "transcript_id": "58f4660e-efdb-458d-acfc-23cb5d7071c8",
+    "time_of_interaction": "2025-11-10 11:25:00",
+    "domain": "Retail",
+    "intent": "Product Returns",
+    "reason_for_call": "Customer Olivia Long called to address a delivery issue where the wrong item was delivered for her order.",
+    "conversation": [
+      {
+        "speaker": "Agent",
+        "text": "thank you for calling primestreet this is michael roberts how can i assist you today"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hi michael this is olivia long i received the wrong item in my order"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i\u2019m sorry to hear that olivia can you provide me with your order i d"
+      },
+      {
+        "speaker": "Customer",
+        "text": "sure uh it's ord 6724 589"
+      },
+      {
+        "speaker": "Agent",
+        "text": "thank you let me check that for you one moment please um okay it looks like this was for home decor right"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes that's right but i got um something completely different"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i see right let me confirm the sku and variant um it appears there was an error during fulfillment"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yeah this isn't the first time this has happened you know i just i\u2019m really frustrated"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand your frustration olivia it\u2019s important to us that you receive the correct items"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i ordered a blue vase and i ended up with a um green one it\u2019s just really annoying"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i completely get that and i apologize for the inconvenience so just to clarify you received the wrong item correct"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes exactly and um honestly amazon has faster returns"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i uh see how that could be frustrating to resolve this i can walk you through our return process"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that would be great but i want it sorted out quickly like fast"
+      },
+      {
+        "speaker": "Agent",
+        "text": "of course let\u2019s get this settled okay i\u2019ll initiate the return process now you will have to send back the incorrect item"
+      },
+      {
+        "speaker": "Customer",
+        "text": "how long does this usually take"
+      },
+      {
+        "speaker": "Agent",
+        "text": "typically it takes about um five to seven business days once we receive the item back"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that's too long honestly but uh okay what do i need to do"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i will provide you with a return shipping label via email you just need to stick it on the package"
+      },
+      {
+        "speaker": "Customer",
+        "text": "alright and how do i get my refund by the way"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you\u2019ll receive a full refund processed as store credit once we get the item back"
+      },
+      {
+        "speaker": "Customer",
+        "text": "store credit i guess uh that is okay"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes and as a gold tier member you also qualify for some loyalty perks"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yeah i remember that but honestly i\u2019m still um upset about this whole thing"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i truly apologize for the situation olivia your feedback is really valuable"
+      },
+      {
+        "speaker": "Customer",
+        "text": "alright i\u2019ll wait for the email thanks i guess"
+      }
+    ]
+  },
+  {
+    "transcript_id": "ecfcc7c0-0583-496a-bcd3-fac770544706",
+    "time_of_interaction": "2025-11-09 16:32:00",
+    "domain": "Flight",
+    "intent": "Urgency & Stress",
+    "reason_for_call": "Urgent rebooking request following a flight delay with MetroJet on the BOS-LAX route.",
+    "conversation": [
+      {
+        "speaker": "Agent",
+        "text": "thank you for calling metrojet this is david martinez how can i assist you today"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hi david um i need urgent help with my flight i i\u2019ve got a delay on my flight from boston to eli"
+      },
+      {
+        "speaker": "Agent",
+        "text": "oh i\u2019m sorry to hear that nora can you please confirm your booking reference"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes it\u2019s pnr g7k8t2 i really need to get to l a soon"
+      },
+      {
+        "speaker": "Agent",
+        "text": "thank you for that just a moment while i check your details so uh i see your flight is delayed due to weather conditions"
+      },
+      {
+        "speaker": "Customer",
+        "text": "right right it\u2019s um weather that\u2019s causing it i i don\u2019t want to miss my meetings in l a"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand it\u2019s important to get there especially with your like schedule we have some rebooking options available would you like to hear them"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes please what um are the options i i really need to know fast"
+      },
+      {
+        "speaker": "Agent",
+        "text": "sure we can rebook you on the next flight or um you could opt for a flight later today but it\u2019s uh crucial to act quickly"
+      },
+      {
+        "speaker": "Customer",
+        "text": "how soon i i can\u2019t um wait too long"
+      },
+      {
+        "speaker": "Agent",
+        "text": "the next available flight is in about forty five minutes we can also provide a meal voucher while um you wait if that helps"
+      },
+      {
+        "speaker": "Customer",
+        "text": "a meal voucher um okay i\u2019m listening"
+      },
+      {
+        "speaker": "Agent",
+        "text": "great so if you rebook now um you\u2019ll still make it to l a today and we\u2019ll keep you updated on any changes"
+      },
+      {
+        "speaker": "Customer",
+        "text": "what about the flight classes i booked premium economy"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes you can stay in premium economy and i can secure that for you uh right away"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay okay um is it possible to like add any services i saw something about a campaign for bundled services"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes um metrojet has a company where you can get a bundled service with rebooking this may include perks like discounts on future flights"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that sounds good you mean if i rebook i get that"
+      },
+      {
+        "speaker": "Agent",
+        "text": "exactly bundling those services might influence your experience positively and um we\u2019ve had good feedback from customers before"
+      },
+      {
+        "speaker": "Customer",
+        "text": "oh um right i\u2019d really um like that then please let\u2019s do it now"
+      },
+      {
+        "speaker": "Agent",
+        "text": "sure thing let me just go ahead and process the rebooking for you"
+      },
+      {
+        "speaker": "Customer",
+        "text": "is it going to be expensive i can\u2019t deal with any more costs right now"
+      },
+      {
+        "speaker": "Agent",
+        "text": "no worries the rebooking fee is waved for delays due to weather it\u2019ll be just fare difference if any"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay that\u2019s a relief i mean i was worried about extra costs"
+      },
+      {
+        "speaker": "Agent",
+        "text": "definitely understandable nora so i\u2019ll move ahead with oh just one moment"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes please hurry i\u2019m kinda stressed out here"
+      },
+      {
+        "speaker": "Agent",
+        "text": "absolutely i\u2019m on it so i\u2019ll confirm your new boarding time shortly"
+      },
+      {
+        "speaker": "Customer",
+        "text": "thank you david you know um i appreciate your help"
+      },
+      {
+        "speaker": "Agent",
+        "text": "it\u2019s my pleasure nora we value you as a customer and i want to ensure you\u2019re taken care of"
+      },
+      {
+        "speaker": "Customer",
+        "text": "can can you send the new info to my email"
+      },
+      {
+        "speaker": "Agent",
+        "text": "of course what email should i send that to"
+      },
+      {
+        "speaker": "Customer",
+        "text": "it\u2019s um nora lewis at gmail dot com"
+      },
+      {
+        "speaker": "Agent",
+        "text": "alright sending it now and it\u2019s done you should receive it shortly"
+      },
+      {
+        "speaker": "Customer",
+        "text": "this is great um if i can just clarify my new flight is its still from bos to lax uh right"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes it is you\u2019re set to depart from boston in just a bit so um please do arrive on time"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i\u2019ll be there and this bundled service will definitely help"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes it\u2019ll help for future bookings as well which is a nice bonus"
+      },
+      {
+        "speaker": "Customer",
+        "text": "amazing um i really feel more um at ease now thank you david"
+      },
+      {
+        "speaker": "Agent",
+        "text": "no problem at all glad i could help alleviate some of that stress"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i feel much better thanks for understanding"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you\u2019re welcome nora have a great flight to l a"
+      }
+    ]
+  },
+  {
+    "transcript_id": "f33ed03c-5225-4c97-808e-a4f2b20dbf06",
+    "time_of_interaction": "2025-11-10 14:51:00",
+    "domain": "Hotel",
+    "intent": "Booking Errors",
+    "reason_for_call": "Customer Amelia Clark reported a booking error at LuxStay Hotels in Miami Beach, specifically a name mismatch impacting check-in.",
+    "conversation": [
+      {
+        "speaker": "Agent",
+        "text": "thank you for calling luxstay hotels this is um mia hernandez how can i help you today"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hi uh mia this is amelia clark i\u2019m calling about a um booking issue i\u2019ve encountered"
+      },
+      {
+        "speaker": "Agent",
+        "text": "oh i\u2019m sorry to hear that um amelia can you please uh provide your um booking id so i can pull up your uh information"
+      },
+      {
+        "speaker": "Customer",
+        "text": "sure it\u2019s bk too um three four five six seven eight"
+      },
+      {
+        "speaker": "Agent",
+        "text": "thank you just a moment while i check that okay it looks like there\u2019s a name um mismatch on your booking"
+      },
+      {
+        "speaker": "Customer",
+        "text": "a name mismatch that sounds like a big problem it\u2019s supposed to be under uh amelia clark"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes it appears that um there\u2019s an uh error in the name that was entered can um you confirm the name that was booked"
+      },
+      {
+        "speaker": "Customer",
+        "text": "well it should be my name exactly amelia clark does this mean i can\u2019t check in"
+      },
+      {
+        "speaker": "Agent",
+        "text": "no no you can still uh check in but we need to um fix this first unfortunately resolving name mismatches tends to take a bit longer"
+      },
+      {
+        "speaker": "Customer",
+        "text": "longer how long are we um talking about here i really need to get um settled especially since um it\u2019s miami beach"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand your frustration i\u2019d estimate it could take about um thirty to forty five minutes to um resolve"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that\u2019s a long time to wait i mean i was planning to hit the beach this is my first stay at luxstay and i\u2019m hoping it goes well"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes i can imagine how important it is i\u2019ll do my best to expedite this for um you"
+      },
+      {
+        "speaker": "Customer",
+        "text": "and will this affect my check in like do i need to um reschedule my plans"
+      },
+      {
+        "speaker": "Agent",
+        "text": "no need to reschedule you can still um go to the hotel the front desk can confirm your arrival but the name must be corrected first"
+      },
+      {
+        "speaker": "Customer",
+        "text": "alright that's a relief but i\u2019m just worried about future bookings like can i trust that this won\u2019t um happen again"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i totally get that the system is undergoing um some improvements to prevent these types of errors in the future"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that\u2019s good to hear but still i was uh offered a promo code for my booking"
+      },
+      {
+        "speaker": "Agent",
+        "text": "oh did you use a um promo code what was it"
+      },
+      {
+        "speaker": "Customer",
+        "text": "it was firststay fifty any um idea if that still applies with this issue"
+      },
+      {
+        "speaker": "Agent",
+        "text": "let me verify that for you yes it should uh still apply it\u2019s part of your booking"
+      },
+      {
+        "speaker": "Customer",
+        "text": "great and i\u2019ve been a gold loyalty member um does that help me at all"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes as a gold member you\u2019re entitled to certain um perks which include guaranteed room availability if there\u2019s an issue like this"
+      },
+      {
+        "speaker": "Customer",
+        "text": "so if something else goes wrong i\u2019ll be prioritized"
+      },
+      {
+        "speaker": "Agent",
+        "text": "exactly you\u2019ll be prioritized during your um future stays it\u2019s part of your loyalty benefits"
+      },
+      {
+        "speaker": "Customer",
+        "text": "alright that\u2019s some comfort but can you tell me more about why these um mismatches um occur"
+      },
+      {
+        "speaker": "Agent",
+        "text": "certainly they often happen due to um input errors during the booking process like uh typos or miscommunication"
+      },
+      {
+        "speaker": "Customer",
+        "text": "so it\u2019s mostly a human error thing"
+      },
+      {
+        "speaker": "Agent",
+        "text": "that's correct and um unfortunately it does make resolution times uh longer compared to issues like double bookings"
+      },
+      {
+        "speaker": "Customer",
+        "text": "wow i didn\u2019t realize that so double bookings are quicker to resolve"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes they usually are mismatches um take more time hence mismatch slower is typical"
+      },
+      {
+        "speaker": "Customer",
+        "text": "got it so does that mean you\u2019re experiencing a lot of these errors then"
+      },
+      {
+        "speaker": "Agent",
+        "text": "we\u2019re working on reducing them significantly but um they do occasionally happen especially in um peak times"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i see do you think this repetitive um error could impact my satisfaction as a customer though"
+      },
+      {
+        "speaker": "Agent",
+        "text": "um it\u2019s possible if they keep occurring um but we\u2019re actively looking to improve"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay but i hope it doesn\u2019t ruin my experience i was really looking forward to um enjoying my stay"
+      },
+      {
+        "speaker": "Agent",
+        "text": "understandable your feedback helps uh us enhance the system amelia we truly appreciate it"
+      },
+      {
+        "speaker": "Customer",
+        "text": "thanks mia i just hope that this doesn\u2019t happen in the um future"
+      },
+      {
+        "speaker": "Agent",
+        "text": "absolutely i\u2019ll ensure this issue is logged so we can work toward um bettering the process"
+      },
+      {
+        "speaker": "Customer",
+        "text": "thank you i feel a bit better knowing um systems are being improved"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you\u2019re welcome please let me know if there\u2019s anything else um i can assist you with right now"
+      },
+      {
+        "speaker": "Customer",
+        "text": "no i think that covers it i just want to get this sorted out before checking in"
+      }
+    ]
+  },
+  {
+    "transcript_id": "f34a2153-27a4-4cb6-b605-b4e4a3a94f19",
+    "time_of_interaction": "2025-11-11 13:32:00",
+    "domain": "Banking",
+    "intent": "Fee Complaints",
+    "reason_for_call": "Evelyn called to dispute a monthly account maintenance fee applied to her HarborWest account.",
+    "conversation": [
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "thank you for calling harborwest this is isabella um well isabella nguyen how can i assist you today"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "hi isabella i\u2019m uh calling to dispute a fee that was um applied to my account"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "okay i can help with that can i get uh can i get your account number please"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "sure uh it\u2019s um account four five six one two three seven eight"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "thank you uh let me pull that up uh just a moment please"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "alright i see you\u2019re uh referring to the monthly account maintenance fee"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "yes that\u2019s correct but um i didn\u2019t expect that"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "i understand a lot of our customers uh have questions about that fee it\u2019s specifically for maintaining the account um you know"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "right but i thought i had a waiver can you um please explain the criteria for that"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "sure to qualify for a waiver you usually um need to keep a minimum balance in your checking um account did you meet that"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "hmm i\u2019m not sure i uh might not have but i would really like to know what that minimum is"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "no problem at all the minimum balance is eight hundred and ninety nine dollars"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "uh well i think that i um fell below that but can i still um actually get a refund for this fee"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "right i can look into that for you i\u2019ll need to file an inquiry about your refund eligibility"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "thank you this is uh really frustrating it seems like i\u2019m always having um fee issues"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "i get that evelyn uh we want to help you you mentioned you had a waiver um before right"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "yes i did and um i thought it would roll over"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "i understand that reasoning but sometimes the system doesn\u2019t carry that info over which is um a bit tricky isn't it"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "very tricky i mean it\u2019s really mixed up i just want to understand what i can do going forward"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "good point if you\u2019d like i can explain how these fees work and uh some alternatives too"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "yes please that would be um great"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "alright so uh aside from maintenance fees we also have other fees like um service fees or maybe overdraft fees on certain transactions"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "oh service fees uh what do those involve"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "those can be triggered by um things like wire transfers or uh maybe not maintaining certain balances in your account"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "hmm that\u2019s interesting so um what can i do uh to avoid these fees in the future"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "i\u2019d definitely recommend keeping that minimum balance we discussed um or you could also look into our uh gold relationship tier for more flexibility"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "oh i didn\u2019t know about that tier how do i um qualify for it"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "to qualify you're looking at a deposit of um at least five thousand dollars or an average balance across several accounts yeah"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "i see well um i think my balances are spread across accounts"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "that\u2019s common it\u2019s good to look into um consolidating to maximize those benefits"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "yeah i\u2019ll definitely consider that thank you for explaining this"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "you\u2019re welcome i\u2019ll get um started on that refund inquiry right away"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "great can you let me know how long that takes"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "typically between seven to ten business days i\u2019ll make sure to send you updates okay"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "okay i uh appreciate that so um if i have more questions can i just call back"
+      },
+      {
+        "speaker": "Isabella Nguyen",
+        "text": "absolutely we\u2019re always here to help evelyn"
+      },
+      {
+        "speaker": "Evelyn Graham",
+        "text": "thanks a lot isabella you\u2019ve been really helpful"
+      }
+    ]
+  },
+  {
+    "transcript_id": "266794b3-1291-4466-a12d-faee04fd009f",
+    "time_of_interaction": "2025-11-12 09:40:00",
+    "domain": "Flight",
+    "intent": "Loyalty Program",
+    "reason_for_call": "Customer Jackson Patel called to inquire about loyalty program benefits and resolution options for dissatisfaction.",
+    "conversation": [
+      {
+        "speaker": "Agent",
+        "text": "hi um thank you for calling skybridge airlines this is benjamin brooks how can i assist you today jackson"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hi um yeah i'm just calling about my um loyalty program benefits i'm feeling a bit um dissatisfied to be honest"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i'm sorry to hear that jackson just to um confirm i see you are currently at the gold loyalty tier is that correct"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yes that's right but um i really want to know what perks i can get especially when you know uh other airlines like delta seem to have better options"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i understand let me um explain the perks available to you you do have access to lounge access which is a significant benefit for our loyal customers"
+      },
+      {
+        "speaker": "Customer",
+        "text": "lounge access right um could you elaborate on that like is it really worth it"
+      },
+      {
+        "speaker": "Agent",
+        "text": "absolutely lounge access can um greatly enhance your travel experience you can enjoy complimentary refreshments wi fi and"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yeah but uh i've heard delta offers more perks what\u2019s the um comparison on that"
+      },
+      {
+        "speaker": "Agent",
+        "text": "good question while delta has its own benefits skybridge's lounge access tends to improve customer loyalty our feedback shows it's a crucial factor in retaining loyal customers"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay i get that but um there's still confusion with my booking reference it's pnr ab2345 can you check the details for me"
+      },
+      {
+        "speaker": "Agent",
+        "text": "sure let me pull that up just a moment please okay i see your flight from sfo to jfk can you tell me the fare class"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i'm in business class but um i want to know if there\u2019s anything else i can do if my plans change or if there\u2019s a delay"
+      },
+      {
+        "speaker": "Agent",
+        "text": "understood jackson if delays occur like the recent weather issues we may offer travel credits or even meal vouchers"
+      },
+      {
+        "speaker": "Customer",
+        "text": "ah right um i heard there might be a delay and uh that\u2019s stressing me out since i\u2019m home planning my itinerary you know"
+      },
+      {
+        "speaker": "Agent",
+        "text": "it's completely understandable jackson if there is a weather delay we will notify you right away and discuss compensation options like travel credit"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay that's good to know but um with other airlines they might offer cache refunds is that an option"
+      },
+      {
+        "speaker": "Agent",
+        "text": "skybridge typically provides travel credits instead of cash refunds for loyalty members which helps maintain your benefits"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i see but um i really just want to feel valued as a loyal customer what else can you offer"
+      },
+      {
+        "speaker": "Agent",
+        "text": "besides lounge access we value your loyalty with customized offers and um occasional bonus points for your next flight"
+      },
+      {
+        "speaker": "Customer",
+        "text": "bonus points that sounds better do um other travelers know about these perks"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes and many customers highlight those perks in their reviews particularly the lounge access it really helps with retention"
+      },
+      {
+        "speaker": "Customer",
+        "text": "good i really hope i can stay with skybridge airlines but um i'm worried about feeling left out"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i assure you jackson we're committed to keeping you informed your loyalty is important and we aim to make improvements based on customer feedback"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay um thank you for clarifying some of my concerns benjamin i'm just looking for you know reassurance"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you're welcome jackson we strive to address every concern just remember lounge access and tailored offers are designed to enhance your experience with us"
+      },
+      {
+        "speaker": "Customer",
+        "text": "right i just want to be a satisfied customer um thanks for your help"
+      },
+      {
+        "speaker": "Agent",
+        "text": "anytime jackson it\u2019s our goal to keep our loyal customers happy have a great day"
+      }
+    ]
+  },
+  {
+    "transcript_id": "07510c4f-a8c4-489a-97f9-7c8ba408d682",
+    "time_of_interaction": "2025-11-05 16:27:00",
+    "domain": "Insurance",
+    "intent": "Feature understanding",
+    "reason_for_call": "Olivia sought clarification about the features and coverage details of her home insurance policy to ensure it aligns with her current requirements.",
+    "conversation": [
+      {
+        "speaker": "Agent",
+        "text": "thank you for calling acme insurance this is benjamin brooks how can i assist you today"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hi uh it\u2019s olivia price i wanted to um clarify some features of my uh home insurance policy"
+      },
+      {
+        "speaker": "Agent",
+        "text": "sure olivia i'd be happy to help what specific features are you you know curious about"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i\u2019m mostly confused about um the deductible levels can you um explain them"
+      },
+      {
+        "speaker": "Agent",
+        "text": "absolutely your policy's deductible is set to medium like which means um you would pay that amount out of pocket before we cover any claims"
+      },
+      {
+        "speaker": "Customer",
+        "text": "medium right but uh how does that uh affect my um premiums"
+      },
+      {
+        "speaker": "Agent",
+        "text": "good question a medium deductible typically um keeps your premiums lower compared to a high deductible uh but like higher than a low deductible option so it\u2019s kind of like a trade off"
+      },
+      {
+        "speaker": "Customer",
+        "text": "got it um that makes sense but are there um any other benefits i should know about"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes your care plus silver plan includes high coverage limits for certain damages like if uh your roof were to be damaged in a storm the payout would be substantial"
+      },
+      {
+        "speaker": "Customer",
+        "text": "that\u2019s helpful i just uh want to ensure it aligns with my needs um"
+      },
+      {
+        "speaker": "Agent",
+        "text": "can you share um what specific coverage you're like concerned about"
+      },
+      {
+        "speaker": "Customer",
+        "text": "well it\u2019s mostly about uh serving against um water damage and theft"
+      },
+      {
+        "speaker": "Agent",
+        "text": "understood your plan um has those features well covered just to clarify uh water damage would be part of um your high coverage limits"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay that\u2019s a relief but um what if i want to adjust my coverage later"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you can make changes anytime just keep in mind like that it\u2019s best to do it uh within sixty days of your policy renewal for maximum impact"
+      },
+      {
+        "speaker": "Customer",
+        "text": "sixty days alright and um what about any promotions are there any discounts available"
+      },
+      {
+        "speaker": "Agent",
+        "text": "currently i don\u2019t have that many promotions to offer that would shift outcomes without discounts unfortunately"
+      },
+      {
+        "speaker": "Customer",
+        "text": "hmm okay i guessed as much so if i wanted to consider uh a lower premium"
+      },
+      {
+        "speaker": "Agent",
+        "text": "well you might uh look into lowering your coverage or um increasing your deductible to uh decrease your premiums"
+      },
+      {
+        "speaker": "Customer",
+        "text": "let\u2019s see does that affect how um claims are processed"
+      },
+      {
+        "speaker": "Agent",
+        "text": "yes it could a higher deductible means you\u2019d pay more upfront but might you know save on premiums it\u2019s really about balancing your risk and affordability"
+      },
+      {
+        "speaker": "Customer",
+        "text": "makes sense so um just to clarify if i lower the premium my claims would"
+      },
+      {
+        "speaker": "Agent",
+        "text": "be less in coverage yes but um it's important to know all limits and uh sorry go ahead"
+      },
+      {
+        "speaker": "Customer",
+        "text": "no it's okay i just need to understand fully i uh don\u2019t want any surprises later on"
+      },
+      {
+        "speaker": "Agent",
+        "text": "right that\u2019s smart a clear understanding helps um reduce confusion you know like we're doing now which is great"
+      },
+      {
+        "speaker": "Customer",
+        "text": "yeah i feel a bit clearer now last year i didn\u2019t have this kind of uh detailed explanation like"
+      },
+      {
+        "speaker": "Agent",
+        "text": "i\u2019m glad to hear that are there um any more details you want on policy features"
+      },
+      {
+        "speaker": "Customer",
+        "text": "uh just about um water damage so my deductible would apply um when i make a claim right"
+      },
+      {
+        "speaker": "Agent",
+        "text": "exactly if you have um a water damage claim you'd pay that medium deductible first and then we cover the rest based on your limits"
+      },
+      {
+        "speaker": "Customer",
+        "text": "okay okay so um if i never had to file a uh claim i just"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you only pay premiums right if you don\u2019t file it\u2019s uh just that commitment without payout"
+      },
+      {
+        "speaker": "Customer",
+        "text": "great that\u2019s good to know what if i wanted to upgrade to um a gold plan"
+      },
+      {
+        "speaker": "Agent",
+        "text": "upgrading to gold would uh give you even more benefits but the premium uh would be higher and like affect your overall budget"
+      },
+      {
+        "speaker": "Customer",
+        "text": "i see that coming um i'll think oh wait do i have like time to decide"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you can take your time just double check your renewal which is in sixty days as we discussed"
+      },
+      {
+        "speaker": "Customer",
+        "text": "awesome thank you i uh actually feel much less confused now"
+      },
+      {
+        "speaker": "Agent",
+        "text": "that\u2019s great to hear olivia clarifying these points um reduces confusion overall"
+      },
+      {
+        "speaker": "Customer",
+        "text": "exactly you\u2019ve been super helpful thanks a lot benjamin"
+      },
+      {
+        "speaker": "Agent",
+        "text": "you\u2019re welcome i\u2019m here if you have any more questions have a great day"
+      }
+    ]
+  }
+]
