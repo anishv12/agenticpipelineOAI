@@ -1,0 +1,12 @@
+google-generativeai
+groq
+numpy
+pandas
+PyYAML
+langchain
+langchain-groq
+langchain-community
+lettucedetect
+ragas
+datasets
+sentence-transformers

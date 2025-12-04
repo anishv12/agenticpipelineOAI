@@ -1,0 +1,6 @@
+model_name,n_samples,win_rate,Faithfulness_mean,Faithfulness_std,answer_relevancy_mean,answer_relevancy_std,answer_correctness_mean,answer_correctness_std,context_recall_mean,context_recall_std,context_precision_mean,context_precision_std,hallucination_rate_mean,hallucination_rate_std,context_alignment_mean,context_alignment_std,judge_Accuracy_mean,judge_Accuracy_std,judge_Completeness_mean,judge_Completeness_std,judge_Clarity_mean,judge_Clarity_std,judge_Relevance_mean,judge_Relevance_std,judge_Total_mean,judge_Total_std,composite_score
+Hafiz Model,24,0.0,0.884,0.2678,0.5071,0.2185,0.0,0.0,0.0,0.0,0.0,0.0,0.5241,0.4195,0.4551,0.43,,,,,,,,,,,0.6154
+Aadi Model,24,0.0,0.6597,0.3159,0.6601,0.1797,0.0,0.0,0.0,0.0,0.0,0.0,0.5218,0.4005,0.4782,0.4005,,,,,,,,,,,0.5993
+Hafiz Model Baseline,24,0.0,0.6852,0.3386,0.5291,0.2047,0.0,0.0,0.0,0.0,0.0,0.0,0.5515,0.3934,0.3235,0.4344,,,,,,,,,,,0.5126
+Anish Model,24,0.0,0.5968,0.3736,0.5271,0.1776,0.0,0.0,0.0,0.0,0.0,0.0,0.6314,0.4258,0.3477,0.4311,,,,,,,,,,,0.4906
+Mayank Model,24,0.0,0.5376,0.3279,0.6452,0.1031,0.0,0.0,0.0,0.0,0.0,0.0,0.4474,0.2442,0.2401,0.3887,,,,,,,,,,,0.4743
