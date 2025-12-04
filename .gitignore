@@ -90,3 +90,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+Experiments/Baseline RAG/dataset
+Experiments/Dual-stage RAG/dataset
+desktop.ini

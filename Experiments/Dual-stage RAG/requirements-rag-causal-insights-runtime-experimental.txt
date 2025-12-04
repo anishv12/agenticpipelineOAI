@@ -1,0 +1,13 @@
+# Core runtime dependencies for rag-causal-insights-runtime-experimental.py
+numpy>=1.24.0
+python-dotenv>=1.0.0
+google-genai>=0.8.0
+sentence-transformers>=2.2.2
+# Torch is required by sentence-transformers. On Windows prefer the CPU wheel from PyTorch:
+# pip install torch --extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.0.0
+faiss-cpu>=1.7.4
+
+# Optional / helpful utilities
+ijson>=3.2.0          # streaming JSON parsing (useful for very large datasets)
+typing-extensions>=4.5.0
