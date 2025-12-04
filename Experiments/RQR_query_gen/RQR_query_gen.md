@@ -1,4 +1,4 @@
-# Iterative-Learning Query Generator (Groq)
+# Reinforced Query Refinement (Groq)
 
 This experiment extends the base query/transcript generator with an **Iterative Learning (IL) loop** that critiques and rewrites queries until they meet a quality bar. It supports direct query generation on your own transcripts, persona rewriting, needle-style synthetic datasets, and optional follow-up questions.
 
