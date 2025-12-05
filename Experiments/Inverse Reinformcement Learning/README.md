@@ -129,9 +129,9 @@ Customize this mapping only if you also update model evaluation and the IRL solv
 ## IRL algorithm & math (detailed)
 
 Notation:
-- Let A be the finite set of actions.
-- phi(a) ∈ R^d is the feature vector for action a (d=4 here).
-- theta ∈ R^d is the weight vector we want to learn.
+- Let **A** be the finite set of actions.
+- $\phi(a) \in \mathbb{R}^d$ is the feature vector for action a (d=4 here).
+- $\theta \in \mathbb{R}^d$ is the weight vector we want to learn.
 
 Softmax policy:
 
