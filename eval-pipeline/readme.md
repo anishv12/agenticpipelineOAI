@@ -5,6 +5,7 @@ A modular Python pipeline for evaluating model outputs using RAGAS + LettuceDete
 ## Quick Start
 
 ### Installation
+
 **Requirements:**
 * Python 3.10+
 * **Core:** `pandas`, `numpy`, `PyYAML`, `datasets`
@@ -18,16 +19,44 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
-````
+```
 
-### Running the Pipeline
+### Environment Variables
+
+Before running the pipeline, you need to set up the required API keys as environment variables:
+
+**On Linux/Mac:**
+```bash
+export GEMINI_API_KEY="your_gemini_api_key_here"
+export GROK_API_KEY="your_grok_api_key_here"
+export GROK_API_KEY_1="your_grok_api_key_1_here"
+export GROK_API_KEY_2="your_grok_api_key_2_here"
+```
+
+**On Windows (Command Prompt):**
+```cmd
+set GEMINI_API_KEY=your_gemini_api_key_here
+set GROK_API_KEY=your_grok_api_key_here
+set GROK_API_KEY_1=your_grok_api_key_1_here
+set GROK_API_KEY_2=your_grok_api_key_2_here
+```
+
+**On Windows (PowerShell):**
+```powershell
+$env:GEMINI_API_KEY="your_gemini_api_key_here"
+$env:GROK_API_KEY="your_grok_api_key_here"
+$env:GROK_API_KEY_1="your_grok_api_key_1_here"
+$env:GROK_API_KEY_2="your_grok_api_key_2_here"
+```
+
+**Note:** `GROK_API_KEY_1` and `GROK_API_KEY_2` should preferably be different API keys for load distribution, but can be set to the same value as `GROK_API_KEY` if you only have one key available.
+
+## Running the Pipeline
 
 ```bash
 # Standard run (uses configs/pipeline.yaml)
 python -m src.main
-
 ```
-
 -----
 
 ## ⚙️ Configuration
