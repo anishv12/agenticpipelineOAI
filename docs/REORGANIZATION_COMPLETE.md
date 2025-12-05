@@ -1,14 +1,14 @@
-# ✅ Project Reorganization Complete!
+#  Project Reorganization Complete!
 
-## 🎉 Summary
+##  Summary
 
 Your project has been successfully reorganized into a clean, professional structure!
 
 ---
 
-## 📊 Before vs After
+##  Before vs After
 
-### ❌ Before (Messy Root)
+###  Before (Messy Root)
 ```
 agenticpipelineOAI-1/
 ├── main.py
@@ -27,39 +27,39 @@ agenticpipelineOAI-1/
 └── ... (39 files at root!)
 ```
 
-### ✅ After (Clean & Organized)
+###  After (Clean & Organized)
 ```
 agenticpipelineOAI-1/
-├── 📄 main.py                 # CLI entry point
-├── 📄 app.py                  # Web interface
-├── 📄 interactive_session.py  # Interactive mode
-├── 📄 requirements.txt        # Dependencies
-├── 📄 pyproject.toml         # Config
-├── 📄 .env                   # Environment
-├── 📄 README.md              # Main docs
+├──  main.py                 # CLI entry point
+├──  app.py                  # Web interface
+├──  interactive_session.py  # Interactive mode
+├──  requirements.txt        # Dependencies
+├──  pyproject.toml         # Config
+├──  .env                   # Environment
+├──  README.md              # Main docs
 │
-├── 📁 src/                   # Source code
+├──  src/                   # Source code
 │   ├── pipeline.py
 │   ├── agents/               # 5 agent files
 │   ├── tools/                # 12 tool files
 │   ├── data/                 # Data utilities
 │   └── utils/                # Utilities
 │
-├── 📁 data/                  # Organized by use case
+├──  data/                  # Organized by use case
 │   ├── causal_rag/           # Causal RAG data
 │   ├── evidence/             # Evidence data
 │   ├── fact/                 # Fact tool data
 │   └── transcripts/          # Transcript data
 │
-├── 📁 tests/                 # 11 test files
-├── 📁 scripts/               # 7 utility scripts
-├── 📁 notebooks/             # 7 Jupyter notebooks
-└── 📁 docs/                  # 8 documentation files
+├──  tests/                 # 11 test files
+├──  scripts/               # 7 utility scripts
+├──  notebooks/             # 7 Jupyter notebooks
+└──  docs/                  # 8 documentation files
 ```
 
 ---
 
-## 📈 Improvement Metrics
+##  Improvement Metrics
 
 | Metric | Before | After | Improvement |
 |--------|--------|-------|-------------|
@@ -71,16 +71,16 @@ agenticpipelineOAI-1/
 
 ---
 
-## 🎯 New Structure Highlights
+##  New Structure Highlights
 
-### ✅ Clean Root Directory
+###  Clean Root Directory
 Only 9 essential files at root level:
 - Entry points: `main.py`, `app.py`, `interactive_session.py`
 - Config: `requirements.txt`, `pyproject.toml`, `.env`
 - Docs: `README.md`
 - Generated: `directory_tree.txt`, `.gitattributes`
 
-### ✅ Organized Data
+###  Organized Data
 ```
 data/
 ├── causal_rag/      # Causal RAG tool data
@@ -89,7 +89,7 @@ data/
 └── transcripts/     # Raw transcript data
 ```
 
-### ✅ Grouped Tests
+###  Grouped Tests
 All 11 test files in `tests/`:
 - `test_api_key.py`
 - `test_causal_rag_evidence.py`
@@ -103,7 +103,7 @@ All 11 test files in `tests/`:
 - `test_structured_output.py`
 - `test_tool_selection.py`
 
-### ✅ Centralized Documentation
+###  Centralized Documentation
 All 8 docs in `docs/`:
 - `DIRECTORY_STRUCTURE.md` - Full structure reference
 - `REORGANIZATION_SUMMARY.md` - This summary
@@ -114,7 +114,7 @@ All 8 docs in `docs/`:
 - `TOOL_INSPECTOR.md` - Tool inspection guide
 - `pipeline.md` - Pipeline documentation
 
-### ✅ Utility Scripts
+###  Utility Scripts
 All 7 scripts in `scripts/`:
 - `build_index_gpu.py`
 - `debug_fast_fact.py`
@@ -124,7 +124,7 @@ All 7 scripts in `scripts/`:
 - `inspect_tool.py`
 - `quick_api_test.py`
 
-### ✅ Notebooks
+###  Notebooks
 All 7 notebooks in `notebooks/`:
 - `causal_rag_notebook.ipynb`
 - `decompose-query-and-hyde (1).ipynb`
@@ -136,7 +136,7 @@ All 7 notebooks in `notebooks/`:
 
 ---
 
-## 🚀 How to Use
+##  How to Use
 
 ### Run the Pipeline
 ```bash
@@ -167,17 +167,17 @@ code docs/CAUSAL_RAG_README.md
 
 ---
 
-## ✅ No Breaking Changes!
+##  No Breaking Changes!
 
 All existing code continues to work:
-- ✅ Source code structure unchanged (`src/`)
-- ✅ Import paths still valid
-- ✅ Data paths configurable
-- ✅ Tests still runnable
+-  Source code structure unchanged (`src/`)
+-  Import paths still valid
+-  Data paths configurable
+-  Tests still runnable
 
 ---
 
-## 📚 Quick Reference
+##  Quick Reference
 
 ### Find Files By Purpose
 
@@ -203,72 +203,72 @@ All existing code continues to work:
 
 ---
 
-## 🎨 Visual Structure
+##  Visual Structure
 
 ```
-📦 agenticpipelineOAI-1
+ agenticpipelineOAI-1
 │
-├── 🚀 Entry Points
+├──  Entry Points
 │   ├── main.py
 │   ├── app.py
 │   └── interactive_session.py
 │
-├── 🧠 Source Code (src/)
-│   ├── 🤖 Agents (5 files)
-│   ├── 🔧 Tools (12 files)
-│   ├── 📊 Data utilities
-│   └── 🛠️ Utils
+├──  Source Code (src/)
+│   ├──  Agents (5 files)
+│   ├──  Tools (12 files)
+│   ├──  Data utilities
+│   └──  Utils
 │
-├── 💾 Data (organized by use case)
-│   ├── 🔍 causal_rag/
-│   ├── 📝 evidence/
-│   ├── 📚 fact/
-│   └── 📞 transcripts/
+├──  Data (organized by use case)
+│   ├──  causal_rag/
+│   ├──  evidence/
+│   ├──  fact/
+│   └──  transcripts/
 │
-├── 🧪 Tests (11 files)
-├── 📜 Scripts (7 files)
-├── 📓 Notebooks (7 files)
-└── 📖 Docs (8 files)
+├──  Tests (11 files)
+├──  Scripts (7 files)
+├──  Notebooks (7 files)
+└──  Docs (8 files)
 ```
 
 ---
 
-## 🎯 Benefits
+##  Benefits
 
 ### For Development
-- ✅ Easy to find files
-- ✅ Clear separation of concerns
-- ✅ Scalable structure
-- ✅ Professional appearance
+-  Easy to find files
+-  Clear separation of concerns
+-  Scalable structure
+-  Professional appearance
 
 ### For Testing
-- ✅ All tests in one place
-- ✅ Easy to run test suites
-- ✅ Clear test organization
+-  All tests in one place
+-  Easy to run test suites
+-  Clear test organization
 
 ### For Documentation
-- ✅ Centralized docs
-- ✅ Easy to maintain
-- ✅ Clear references
+-  Centralized docs
+-  Easy to maintain
+-  Clear references
 
 ### For Data Management
-- ✅ Organized by use case
-- ✅ Clear tool → data mapping
-- ✅ Easy to backup
+-  Organized by use case
+-  Clear tool → data mapping
+-  Easy to backup
 
 ---
 
-## 🎉 Congratulations!
+##  Congratulations!
 
 Your project now has a **professional, maintainable structure** that will scale as you add more features!
 
 **Reorganization Date**: 2025-12-02  
-**Status**: ✅ Complete  
-**Breaking Changes**: ❌ None  
+**Status**:  Complete  
+**Breaking Changes**:  None  
 **Files Moved**: 30+  
 **New Directories**: 4  
 **Documentation Added**: 2 files
 
 ---
 
-**Enjoy your clean, organized codebase!** 🚀
+**Enjoy your clean, organized codebase!** 
