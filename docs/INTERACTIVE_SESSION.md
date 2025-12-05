@@ -41,9 +41,9 @@ From `fast_fact.py`:
 - **Ranking**: Higher token overlap = better match
 
 **Example matches:**
-- ✅ "Why cancel?" → "Why did customers cancel?" (2+ tokens match)
-- ✅ "customer cancellation reasons" → "Why did customers cancel?" (2+ tokens match)
-- ❌ "What is sentiment?" → "Why did customers cancel?" (< 2 tokens match)
+-  "Why cancel?" → "Why did customers cancel?" (2+ tokens match)
+-  "customer cancellation reasons" → "Why did customers cancel?" (2+ tokens match)
+-  "What is sentiment?" → "Why did customers cancel?" (< 2 tokens match)
 
 ## What You'll See
 
