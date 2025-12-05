@@ -120,7 +120,7 @@ Customize this mapping only if you also update model evaluation and the IRL solv
 
 		where Phi_expert = average feature counts from expert trajectories, and Phi_model(theta) = expected feature counts under the softmax policy induced by theta.
 
-	- Policy computation: Given theta, compute P(a) ∝ exp(theta^T phi(a)) (softmax over the action set per state). For our stateless approximation, we treat each observed decision point independently (only action features matter).
+	- Policy computation: Given theta, compute $$P(a) \propto \exp(\theta^T \phi(a))$$ (softmax over the action set per state). For our stateless approximation, we treat each observed decision point independently (only action features matter).
 
 	- Output: learned weight vector `theta_hat` (shape (4,)), plus diagnostics (final loss, expert vs model feature counts, number of iterations, convergence status).
 
@@ -244,7 +244,7 @@ learned weights: [ 1.2, -0.4, 0.8, 0.6 ]
 - `optimizer`: BFGS or L-BFGS-B; choose L-BFGS-B if you need box constraints.
 
 Diagnostics to inspect after training:
-- `$\Phi_{expert}$` vs `$\Phi_{model}(\theta)$` — these should be close.
+- $\Phi_{expert}$ vs $\Phi_{model}(\theta)$ — these should be close.
 - final loss value and convergence message from `scipy.optimize`.
 
 --
