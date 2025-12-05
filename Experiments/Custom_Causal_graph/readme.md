@@ -63,7 +63,7 @@ Update `Config.DATASET_PATH` for local datasets:
 Config.DATASET_PATH = "/path/to/your/dataset"
 ```
 
-## 🔧 Configuration
+##  Configuration
 
 Key settings in the `Config` class:
 
@@ -74,14 +74,14 @@ Key settings in the `Config` class:
 | `SENTIMENT_MODEL` | `lxyuan/distilbert-base-multilingual-cased-sentiments-student` | Sentiment analysis model |
 | `DEVICE` | Auto-detected | `cuda` or `cpu` |
 
-## 📊 Output Format
+##  Output Format
 
 The system provides:
 1. **Ranked Transcripts**: Top-K most relevant conversations with scores
 2. **Generated Answer**: AI-synthesized response with evidence citations
 3. **Causal Pairs**: Agent triggers → Customer reactions for each transcript
 
-## 🛡️ Security Note
+##  Security Note
 
  **Never commit API keys to version control!** Always use environment variables:
 ```bash
