@@ -59,7 +59,7 @@ python -m src.main
 ```
 -----
 
-## ⚙️ Configuration
+##  Configuration
 
 Control all settings via `configs/pipeline.yaml`:
 
@@ -97,7 +97,7 @@ Context source 2...
 
 -----
 
-## 📊 Outputs
+##  Outputs
 
 | File | Description |
 | :--- | :--- |
@@ -110,7 +110,7 @@ Context source 2...
 
 -----
 
-## 🔌 Integration Points
+##  Integration Points
 
   * **RAGAS/Lettuce:** Implement external system calls in `src/ragas_client.py` inside the `call_ragas_lettuce()` function.
   * **LLM Judge:** Ensure `src/llm_judge.py` exists and exposes `run_llm_judge(row)`.
