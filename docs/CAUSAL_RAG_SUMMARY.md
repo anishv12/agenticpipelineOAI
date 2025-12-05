@@ -1,6 +1,6 @@
 # Causal RAG Evidence Tool - Implementation Summary
 
-## ✅ What Was Created
+## What Was Created
 
 ### 1. **Main Tool Implementation**
 **File**: `src/tools/causal_rag_evidence.py`
@@ -42,14 +42,14 @@ Comprehensive documentation covering:
 ### 4. **Data Files** (Copied)
 **Location**: `data/causal_rag/`
 
-- ✅ `span_index.json` (1.2 GB) - Dialogue span metadata
-- ✅ `span_index.npy` (1.0 GB) - Span embeddings
-- ✅ `motif_index.json` (1.3 MB) - Motif descriptions
-- ✅ `motif_index.npy` (3.1 MB) - Motif embeddings
+-  `span_index.json` (1.2 GB) - Dialogue span metadata
+-  `span_index.npy` (1.0 GB) - Span embeddings
+-  `motif_index.json` (1.3 MB) - Motif descriptions
+-  `motif_index.npy` (3.1 MB) - Motif embeddings
 
 ---
 
-## 🎯 Key Features
+## Key Features
 
 ### 1. **Causal Analysis**
 Unlike simple semantic search, this tool identifies **why** things happened by:
@@ -81,7 +81,7 @@ Returns JSON with:
 
 ---
 
-## 🚀 How to Use
+## How to Use
 
 ### Standalone Testing (No Pipeline Integration)
 
@@ -109,7 +109,7 @@ for chunk in result.chunks:
 
 ---
 
-## 🔌 Future Pipeline Integration
+## Future Pipeline Integration
 
 When you're ready to add this to the main pipeline, simply:
 
@@ -130,7 +130,7 @@ The tool router will automatically be able to select it based on query type!
 
 ---
 
-## 📊 Architecture Overview
+## Architecture Overview
 
 ```
 User Query
@@ -154,23 +154,23 @@ Structured Output
 
 ---
 
-## 🎨 What Makes This Different?
+## What Makes This Different?
 
 ### vs. Standard RAG (evidence_rag.py)
-- ❌ Standard RAG: Simple semantic similarity
-- ✅ Causal RAG: Identifies **when** and **why** conversations shifted
+-  Standard RAG: Simple semantic similarity
+-  Causal RAG: Identifies **when** and **why** conversations shifted
 
 ### vs. CRAG (fact.py)
-- ❌ CRAG: Clusters for factual extraction
-- ✅ Causal RAG: Tracks conversation velocity for causal triggers
+-  CRAG: Clusters for factual extraction
+-  Causal RAG: Tracks conversation velocity for causal triggers
 
 ### vs. Orthogonal Evidence (evidence.py)
-- ❌ Orthogonal: Dual-hypothesis projection
-- ✅ Causal RAG: Motif-based patterns + velocity analysis
+-  Orthogonal: Dual-hypothesis projection
+-  Causal RAG: Motif-based patterns + velocity analysis
 
 ---
 
-## 🧪 Testing Checklist
+##  Testing Checklist
 
 Before using in production:
 
@@ -182,20 +182,20 @@ Before using in production:
 
 ---
 
-## 📝 Important Notes
+##  Important Notes
 
-### ✅ What Was Done
+###  What Was Done
 - Tool is **fully implemented** and **standalone**
 - All data files are **copied** to the workspace
 - Tool follows the **same interface** as other tools
 - **NOT integrated** into the pipeline (as requested)
 
-### ❌ What Was NOT Done (By Design)
+###  What Was NOT Done (By Design)
 - **NOT added to main.py** (you said not to integrate)
 - **NOT added to tool router** (standalone only)
 - **NOT tested with full pipeline** (standalone tool)
 
-### 🔮 When You're Ready to Integrate
+###  When You're Ready to Integrate
 1. Add to `tools` dict in `main.py`
 2. Update tool description for LLM routing
 3. Test with `--verbose-tools` flag
@@ -203,7 +203,7 @@ Before using in production:
 
 ---
 
-## 🎯 Best Use Cases
+##  Best Use Cases
 
 **Perfect For**:
 - "Why did customers cancel?"
@@ -218,7 +218,7 @@ Before using in production:
 
 ---
 
-## 📚 Files Created
+##  Files Created
 
 ```
 agenticpipelineOAI-1/
@@ -236,18 +236,18 @@ agenticpipelineOAI-1/
 
 ---
 
-## ✨ Summary
+##  Summary
 
 You now have a **fully functional, standalone causal evidence retrieval tool** that:
-- ✅ Implements advanced causal analysis
-- ✅ Works independently of the main pipeline
-- ✅ Can be integrated later with minimal changes
-- ✅ Includes comprehensive documentation and tests
-- ✅ Uses the same interface as other tools
+-  Implements advanced causal analysis
+-  Works independently of the main pipeline
+-  Can be integrated later with minimal changes
+-  Includes comprehensive documentation and tests
+-  Uses the same interface as other tools
 
 **Next Steps**:
 1. Test it: `python test_causal_rag_evidence.py`
 2. Experiment with different queries
 3. When ready, integrate into pipeline by adding to `tools` dict
 
-Enjoy your new causal analysis superpower! 🚀
+Enjoy your new causal analysis superpower! 
