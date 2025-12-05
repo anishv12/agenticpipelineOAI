@@ -2,7 +2,6 @@
 
 This repository implements a Maximum Entropy Inverse Reinforcement Learning (IRL) pipeline designed to analyze customer service agent transcripts and recover the implicit reward (preference) function that best explains agent behavior.
 
---
 
 **Table of contents**
 
@@ -14,7 +13,6 @@ This repository implements a Maximum Entropy Inverse Reinforcement Learning (IRL
 - Installation and environment setup
 - Running the pipeline
 
---
 
 ## Project overview
 
@@ -27,7 +25,6 @@ Key assumptions:
 
 Why maximum entropy IRL? It finds the simplest (maximum entropy) stochastic policy consistent with observed feature expectations, which helps avoid overfitting when trajectories are noisy.
 
---
 
 ## Architecture & data flow
 
@@ -37,7 +34,6 @@ Diagram (logical):
 
 Raw JSON -> `normalize_speakers()` -> Clean conversation -> `parse_transcripts_with_gemini()` -> Trajectories -> `solve_irl()` -> learned weights
 
---
 
 ## Input data format
 
@@ -69,7 +65,6 @@ Minimal example used by internal parsing:
 	]
 }
 ```
---
 
 ## The action set and feature mapping
 
@@ -97,7 +92,6 @@ ACTION_FEATURE_MAP = {
 
 Customize this mapping only if you also update model evaluation and the IRL solver accordingly.
 
---
 
 ## Key components and function reference
 
@@ -126,7 +120,6 @@ Customize this mapping only if you also update model evaluation and the IRL solv
 
 	- Output: learned weight vector `theta_hat` (shape (4,)), plus diagnostics (final loss, expert vs model feature counts, number of iterations, convergence status).
 
---
 
 ## IRL algorithm & math (detailed)
 
@@ -157,7 +150,6 @@ Gradient (for optimizer): standard gradient of squared error plus 2*lambda*theta
 Remarks:
 - This formulation is a stateless (per-decision) simplification of full trajectory IRL. It is appropriate when states are implicit or when actions' desirability depends primarily on action features rather than complex long-term dynamics. If you need full trajectory-based IRL (with transitions and states), the objective and partition function grow more complex and require dynamic programming.
 
---
 
 ## Installation and environment setup
 
@@ -194,7 +186,6 @@ google-generative-ai
 # Add any other project-specific libs you see in the codebase
 ```
 
---
 
 ## Running the pipeline
 
@@ -237,7 +228,7 @@ learned weights: [ 1.2, -0.4, 0.8, 0.6 ]
 # - Positive weight on Empathy_Apology => agents prefer showing empathy.
 # - Negative on Explain_Policy_Rigid => agents avoid rigid policy explanations.
 ```
---
+
 
 ## Configuration, hyperparameters and tuning
 
@@ -250,4 +241,4 @@ Diagnostics to inspect after training:
 - $\Phi_{expert}$ vs $\Phi_{model}(\theta)$ — these should be close.
 - final loss value and convergence message from `scipy.optimize`.
 
---
+
