@@ -118,7 +118,7 @@ Customize this mapping only if you also update model evaluation and the IRL solv
 
 	- Policy computation: Given theta, compute $$P(a) \propto \exp(\theta^T \phi(a))$$ (softmax over the action set per state). For our stateless approximation, we treat each observed decision point independently (only action features matter).
 
-	- Output: learned weight vector $theta_hat$ (shape (4,)), plus diagnostics (final loss, expert vs model feature counts, number of iterations, convergence status).
+	- Output: learned weight vector $\hat{\theta}$ (shape (4,)), plus diagnostics (final loss, expert vs model feature counts, number of iterations, convergence status).
 
 
 ## IRL algorithm & math (detailed)
