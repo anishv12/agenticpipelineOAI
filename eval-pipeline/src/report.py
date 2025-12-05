@@ -12,7 +12,8 @@ logger = logging.getLogger(__name__)
 
 def compute_model_stats(
     aggregates: dict[str, dict[str, Any]],
-    model_names: list[str]
+    model_names: list[str],
+    weights: dict[str, float] = None
 ) -> list[dict[str, Any]]:
     """
     Compute aggregated statistics for each model from accumulated metrics.
@@ -23,7 +24,10 @@ def compute_model_stats(
             - win_count: int
             - <metric_name>: list[float] for each metric
         model_names: List of model names to process
-        
+        weights: Optional dict of metric weights for composite score.
+                 Keys: 'faith', 'ansrel', 'nonhall', 'ctxalign', 'judtot', 'win'
+                 If None, uses default weights with win_rate emphasized.
+    
     Returns:
         List of dictionaries ready for CSV writing, one per model.
         Each dict contains:
@@ -36,6 +40,7 @@ def compute_model_stats(
     """
     results = []
     
+    # First pass: compute basic stats for all models
     for model_name in model_names:
         if model_name not in aggregates:
             logger.warning(f"Model '{model_name}' not found in aggregates")
@@ -77,43 +82,106 @@ def compute_model_stats(
         all_metrics = ragas_metrics + judge_metrics
         
         # Compute mean and std for each metric
-        composite_components = []
-        
         for metric in all_metrics:
             values = agg.get(metric, [])
-            
             # Filter out None values
             valid_values = [v for v in values if v is not None]
             
             if valid_values:
                 mean_val = float(np.mean(valid_values))
                 std_val = float(np.std(valid_values))
-                
                 result[f"{metric}_mean"] = round(mean_val, 4)
                 result[f"{metric}_std"] = round(std_val, 4)
-                
-                # Add to composite score calculation (selected metrics only)
-                if metric in ["Faithfulness", "answer_relevancy", "context_alignment", "judge_Total"]:
-                    composite_components.append(mean_val)
             else:
                 result[f"{metric}_mean"] = None
                 result[f"{metric}_std"] = None
         
-        # Compute composite score as average of key metrics
-        if composite_components:
-            composite_score = float(np.mean(composite_components))
-            result["composite_score"] = round(composite_score, 4)
-        else:
-            result["composite_score"] = None
-        
         results.append(result)
+    
+    if not results:
+        logger.warning("No valid results computed")
+        return results
+    
+    # Second pass: compute composite scores with min-max normalization
+    # Extract raw metrics for normalization
+    metrics_raw = {
+        'faith': [],
+        'ansrel': [],
+        'nonhall': [],  # will be 1 - hallucination_rate
+        'ctxalign': [],
+        'judtot': [],
+        'win': []
+    }
+    
+    for result in results:
+        metrics_raw['faith'].append(result.get('Faithfulness_mean'))
+        metrics_raw['ansrel'].append(result.get('answer_relevancy_mean'))
+        
+        # Convert hallucination_rate to non_hallucination (higher is better)
+        hall_rate = result.get('hallucination_rate_mean')
+        metrics_raw['nonhall'].append(1.0 - hall_rate if hall_rate is not None else None)
+        
+        metrics_raw['ctxalign'].append(result.get('context_alignment_mean'))
+        metrics_raw['judtot'].append(result.get('judge_Total_mean'))
+        metrics_raw['win'].append(result['win_rate'])
+    
+    # Min-max normalization function
+    def minmax_normalize(values: list) -> list:
+        """Normalize values to [0, 1] range, handling None values."""
+        valid_values = [v for v in values if v is not None]
+        
+        if not valid_values:
+            # No valid values → return neutral 0.5 for all
+            return [0.5 if v is None else 0.5 for v in values]
+        
+        vmin, vmax = min(valid_values), max(valid_values)
+        
+        if vmax > vmin:
+            normalized = [
+                (v - vmin) / (vmax - vmin) if v is not None else 0.5
+                for v in values
+            ]
+        else:
+            # All equal → neutral 0.5
+            normalized = [0.5 for _ in values]
+        
+        return [max(0.0, min(1.0, v)) for v in normalized]
+    
+    # Normalize all metrics
+    metrics_norm = {
+        name: minmax_normalize(values)
+        for name, values in metrics_raw.items()
+    }
+    
+    # Set default weights (emphasize win_rate)
+    if weights is None:
+        weights = {
+            'faith': 1.0,
+            'ansrel': 1.0,
+            'nonhall': 1.0,
+            'ctxalign': 1.0,
+            'judtot': 1.0,
+            'win': 4.0  # emphasize win_rate
+        }
+    
+    # Normalize weights to sum to 1
+    w_sum = sum(weights.values())
+    if w_sum <= 0:
+        raise ValueError("Weights must sum to a positive value.")
+    weights_norm = {k: v / w_sum for k, v in weights.items()}
+    
+    # Compute composite scores
+    for i, result in enumerate(results):
+        composite = 0.0
+        for name, weight in weights_norm.items():
+            composite += weight * metrics_norm[name][i]
+        
+        result['composite_score'] = round(composite, 4)
     
     logger.info(f"Computed stats for {len(results)} models")
     
-    # Sort by composite_score descending (None values last)
-    results.sort(
-        key=lambda x: (x["composite_score"] is None, -(x["composite_score"] or 0))
-    )
+    # Sort by composite_score descending
+    results.sort(key=lambda x: -x['composite_score'])
     
     return results
 
