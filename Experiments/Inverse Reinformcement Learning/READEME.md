@@ -8,15 +8,11 @@ This repository implements a Maximum Entropy Inverse Reinforcement Learning (IRL
 
 - Project overview
 - Architecture & data flow
-- Input data format (examples)
+- Input data format
 - Key components and function reference
 - IRL algorithm & math (detailed)
 - Installation and environment setup
-- Running the pipeline (examples)
-- Configuration, hyperparameters and tuning
-- Debugging & common errors
-- Privacy, security and reproducibility notes
-- Next steps & contributions
+- Running the pipeline
 
 --
 
@@ -43,7 +39,7 @@ Raw JSON -> `normalize_speakers()` -> Clean conversation -> `parse_transcripts_w
 
 --
 
-## Input data format (examples)
+## Input data format
 
 Expected input file structure (JSON list):
 
@@ -175,7 +171,7 @@ pip install numpy pandas scipy google-generative-ai
 
 Note: `google-generative-ai` is the Python package for Gemini interaction (or use your internal wrapper if present).
 
-3) Gemini credentials (environment variables)
+2) Gemini credentials (environment variables)
 
 Set your Google Cloud/Generative AI API key in an environment variable used by your Gemini client wrapper. Example (PowerShell):
 
@@ -184,7 +180,7 @@ $env:GOOGLE_API_KEY = "YOUR_API_KEY"
 # or follow the authentication method required by your gemini client (service account JSON path, etc.)
 ```
 
-4) Optional: create `requirements.txt` for reproducibility:
+3) Optional: create `requirements.txt` for reproducibility:
 
 ```
 numpy
