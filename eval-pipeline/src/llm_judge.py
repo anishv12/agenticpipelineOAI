@@ -6,8 +6,8 @@ import random
 from groq import Groq
 
 # Configure APIs - USE ENVIRONMENT VARIABLES FOR SECURITY
-genai.configure(api_key="AIzaSyAlD02IjdSdaSnHS68wcV-uZjkJM4A6h10")  # Set your API key securely
-groq_client = Groq(api_key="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")  # Replace with your Groq API key
+genai.configure(api_key="YOUR_API_KEY")  # Set your API key securely
+groq_client = Groq(api_key="YOUR_API_KEY")  # Replace with your Groq API key
 
 
 def get_category_instructions(category: str) -> str:
