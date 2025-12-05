@@ -12,7 +12,7 @@ It processes transcripts, extracts causal triggers, semantically re-ranks them b
 
 ---
 
-## 🚀 Pipeline Overview
+## Pipeline Overview
 
 ```
 Dataset
@@ -35,9 +35,9 @@ The pipeline is designed for:
 
 ---
 
-## 📦 Features
+##  Features
 
-### ✅ 1. Data Loader
+###  1. Data Loader
 Loads:
 
 - `inter-iit_data.json`  
@@ -47,7 +47,7 @@ Builds a clean `conversation_str` for LLM evaluation.
 
 ---
 
-### ✅ 2. Causal Analyzer (Gemini 2.0 Flash)
+###  2. Causal Analyzer (Gemini 2.0 Flash)
 
 For each transcript, Gemini extracts:
 
@@ -69,7 +69,7 @@ Example:
 
 ---
 
-### ✅ 3. Semantic Transcript Re-Ranker
+###  3. Semantic Transcript Re-Ranker
 
 #### Uses two models:
 
@@ -90,7 +90,7 @@ score =
 
 ---
 
-### ✅ 4. RAG Answer Generation (Gemini)
+###  4. RAG Answer Generation (Gemini)
 
 Gemini receives:
 
@@ -108,7 +108,7 @@ Outputs:
 
 ---
 
-## 📂 Folder Structure
+##  Folder Structure
 
 ```
 project/
@@ -122,7 +122,7 @@ project/
 
 ---
 
-## 🧰 Requirements
+##  Requirements
 
 Install dependencies:
 
@@ -132,7 +132,7 @@ pip install torch transformers sentence-transformers google-generativeai kaggleh
 
 ---
 
-## 🔑 Environment Variables
+##  Environment Variables
 
 Set your Gemini API key:
 
@@ -148,7 +148,7 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 ---
 
-## ▶️ Running the Pipeline
+##  Running the Pipeline
 
 Run:
 
@@ -174,7 +174,7 @@ Transcript 7: customer thanked agent for proactive support...
 
 ---
 
-## 🛠 Customization
+##  Customization
 
 Limit processed transcripts:
 
@@ -202,7 +202,7 @@ Config.GEMINI_MODEL = "gemini-2.5-flash"
 
 ---
 
-## 📊 Models Used
+##  Models Used
 
 | Module               | Model Name |
 |---------------------|------------|
