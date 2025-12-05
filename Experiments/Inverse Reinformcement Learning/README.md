@@ -136,7 +136,7 @@ Notation:
 Softmax policy:
 
 	P_theta(a) = exp(theta^T phi(a)) / sum_{a' in A} exp(theta^T phi(a'))
-	$$\Phi_{expert} = \frac{1}{M} \sum_{traj} \sum_{step} \phi(a_{step})$$
+	>**Φ_expert = (1/M) ∑ (sum over trajectories) ∑ (sum over steps) φ(a_step)**
 
 Expected feature counts under theta (stateless per-decision approximation):
 
