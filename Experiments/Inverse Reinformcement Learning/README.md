@@ -172,7 +172,6 @@ Set your Google Cloud/Generative AI API key in an environment variable used by y
 
 ```powershell
 $env:GOOGLE_API_KEY = "YOUR_API_KEY"
-# or follow the authentication method required by your gemini client (service account JSON path, etc.)
 ```
 
 
