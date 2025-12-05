@@ -2,11 +2,11 @@
 
 A sophisticated evidence retrieval tool that uses causal analysis, motif-based patterns, and conversation velocity to identify key moments in call transcripts.
 
-## 🎯 Overview
+##  Overview
 
 The Causal RAG Evidence Retriever implements a multi-stage pipeline that goes beyond simple semantic search to identify **causal triggers** in conversations. It's designed to answer "why" questions by finding the exact moments when conversations shifted toward specific outcomes.
 
-## 🔬 Key Innovations
+##  Key Innovations
 
 ### 1. **Motif-Based Retrieval**
 - Uses pre-identified causal patterns (motifs) to guide retrieval
@@ -34,7 +34,7 @@ The Causal RAG Evidence Retriever implements a multi-stage pipeline that goes be
   - `underlying_causal_mechanism`: Explanation of the causal chain
   - `evidential_references`: Quotes with source citations
 
-## 📁 Data Requirements
+##  Data Requirements
 
 The tool requires four files in the `data/causal_rag/` directory:
 
@@ -74,7 +74,7 @@ data/causal_rag/
 }
 ```
 
-## 🚀 Usage
+##  Usage
 
 ### Standalone Usage (Without Pipeline)
 
@@ -128,7 +128,7 @@ for ref in report["evidential_references"]:
     print(f"Source: {ref['span_id']}")
 ```
 
-## 🔧 Integration with Pipeline (Future)
+##  Integration with Pipeline (Future)
 
 When you're ready to add this tool to the main pipeline:
 
@@ -150,7 +150,7 @@ tools = {
 # The tool router will automatically be able to select it
 ```
 
-## 🧪 Testing
+##  Testing
 
 Run the standalone test script:
 
@@ -163,14 +163,14 @@ This will test:
 - Multi-turn conversation with coreference resolution
 - Different query types (why, what, negation)
 
-## 📊 Performance Characteristics
+##  Performance Characteristics
 
 - **Initialization Time**: ~10-15 seconds (loading indices)
 - **Query Time**: ~5-10 seconds (includes LLM calls)
 - **Memory Usage**: ~2.5 GB (loaded indices)
 - **Accuracy**: Optimized for causal "why" questions
 
-## 🎛️ Configuration Parameters
+##  Configuration Parameters
 
 ```python
 CausalRAGEvidenceRetriever(
@@ -188,7 +188,7 @@ retrieve(
 )
 ```
 
-## 🔍 How It Works
+##  How It Works
 
 ### Pipeline Flow
 
@@ -218,7 +218,7 @@ Causal Window = Turns 2-5 (maximum subarray)
 Pivot = Turn 3 (highest contribution)
 ```
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### "GEMINI_API_KEY not found"
 - Ensure `.env` file exists with `GEMINI_API_KEY=your_key_here`
@@ -237,7 +237,7 @@ Pivot = Turn 3 (highest contribution)
 - Subsequent queries are faster
 - Consider using GPU for embeddings (not required)
 
-## 📝 Output Format
+##  Output Format
 
 ### ToolResult (Pipeline Compatible)
 ```python
@@ -276,21 +276,21 @@ ToolResult(
 }
 ```
 
-## 🎯 Best Use Cases
+##  Best Use Cases
 
-✅ **Excellent For:**
+ **Excellent For:**
 - "Why did X happen?" questions
 - Identifying causal triggers in conversations
 - Understanding escalation patterns
 - Finding policy violation moments
 - Analyzing customer churn reasons
 
-⚠️ **Not Ideal For:**
+ **Not Ideal For:**
 - Simple factual lookups ("What is error code E401?")
 - Counting/aggregation ("How many calls...")
 - Recent conversation context (use cache tool instead)
 
-## 🔮 Future Enhancements
+##  Future Enhancements
 
 - [ ] GPU acceleration for embeddings
 - [ ] Streaming output for long analyses
@@ -298,7 +298,7 @@ ToolResult(
 - [ ] Multi-language support
 - [ ] Confidence scores for causal claims
 
-## 📚 References
+##  References
 
 - Based on: `rag-causal-insights-runtime-experiment.ipynb`
 - Velocity scoring inspired by latent trajectory analysis
@@ -307,6 +307,6 @@ ToolResult(
 
 ---
 
-**Status**: ✅ Standalone tool ready for testing  
-**Pipeline Integration**: ❌ Not integrated (by design)  
-**Data Files**: ✅ Copied to `data/causal_rag/`
+**Status**:  Standalone tool ready for testing  
+**Pipeline Integration**:  Not integrated (by design)  
+**Data Files**:  Copied to `data/causal_rag/`
