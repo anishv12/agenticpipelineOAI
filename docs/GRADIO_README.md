@@ -26,26 +26,26 @@ The interface will launch at `http://localhost:7860`
 
 ## Features
 
-### 💬 Chat Interface
+###  Chat Interface
 - Interactive chat-style Q&A
 - Persistent conversation history
 - Follow-up questions supported
 
-### 🔍 Tool Selection
+###  Tool Selection
 - Automatic tool routing (fact, evidence, cache, fast_fact)
 - LLM-based selection with heuristic fallback
 
-### 📊 Session Stats
+###  Session Stats
 - Fast facts stored counter
 - Cache information (root question, follow-ups)
 - Displayed after each response
 
-### 🔄 Session Reset
+###  Session Reset
 - Clear conversation history
 - Reset fast fact store and cache
 - Start fresh session
 
-### 📋 Evidence Display
+###  Evidence Display
 - Formatted evidence snippets
 - Speaker attribution
 - Clean, readable layout
@@ -70,7 +70,7 @@ The interface will launch at `http://localhost:7860`
    *(Routes to evidence tool - pipeline cannot calculate)*
 
 4. **Reset Session:**
-   - Click "🔄 Reset Session" button to start fresh
+   - Click " Reset Session" button to start fresh
 
 ## Technical Details
 
@@ -81,6 +81,6 @@ The interface will launch at `http://localhost:7860`
 
 ## Limitations
 
-⚠️ **The pipeline cannot perform calculations or numeric aggregations.**
+ **The pipeline cannot perform calculations or numeric aggregations.**
 
 Numeric queries (how many, count, total, etc.) will retrieve relevant evidence but won't compute results.
