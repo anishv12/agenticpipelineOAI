@@ -1,28 +1,27 @@
-# 🤖 Agentic Call-Centre Analytics Pipeline
+# Agentic Call-Centre Analytics Pipeline
 
 A sophisticated multi-tool retrieval system for call center analytics, powered by Gemini 2.5 Pro and specialized evidence retrieval tools.
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ---
 
-## 🎯 Overview
+## Overview
 
 This project implements an **agentic retrieval pipeline** specifically designed for call center transcript analysis. It intelligently routes queries to specialized tools, retrieves relevant evidence, and generates grounded answers with citations.
 
 ### Key Features
 
-- 🧠 **Intelligent Tool Routing** - LLM-based tool selection with heuristic fallback
-- 🔍 **Multi-Tool Architecture** - Evidence, Fact (CRAG), Cache, and Fast Fact tools
-- 💬 **Session Memory** - Caches context for follow-up questions
-- 📊 **Structured Output** - JSON format with answer and evidence citations
-- 🎨 **Multiple Interfaces** - CLI, Web (Gradio), and Interactive modes
-- 🚀 **Advanced Retrieval** - Orthogonal evidence, CRAG, and Causal RAG options
+- **Intelligent Tool Routing** - LLM-based tool selection with heuristic fallback
+- **Multi-Tool Architecture** - Evidence, Fact (CRAG), Cache, and Fast Fact tools
+- **Session Memory** - Caches context for follow-up questions
+- **Structured Output** - JSON format with answer and evidence citations
+- **Multiple Interfaces** - CLI, Web (Gradio), and Interactive modes
+- **Advanced Retrieval** - Orthogonal evidence, CRAG, and Causal RAG options
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```mermaid
 graph TB
@@ -49,7 +48,7 @@ graph TB
 
 ---
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 agenticpipelineOAI-1/
@@ -87,7 +86,7 @@ See [`docs/DIRECTORY_STRUCTURE.md`](docs/DIRECTORY_STRUCTURE.md) for complete st
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Installation
 
@@ -141,7 +140,7 @@ python main.py --query "Why did customers cancel their subscriptions?"
 
 ---
 
-## 🔧 Available Tools
+##  Available Tools
 
 ### 1. **Evidence Tool** (`evidence.py`)
 - **Method**: Orthogonal causal evidence retrieval
@@ -173,7 +172,7 @@ See [`docs/CAUSAL_RAG_README.md`](docs/CAUSAL_RAG_README.md) for details.
 
 ---
 
-## 📊 Example Usage
+##  Example Usage
 
 ### Basic Query
 ```bash
@@ -211,7 +210,7 @@ $ python interactive_session.py
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ### Run All Tests
 ```bash
@@ -235,7 +234,7 @@ python tests/test_causal_rag_evidence.py
 
 ---
 
-## 📚 Documentation
+##  Documentation
 
 | Document | Description |
 |----------|-------------|
@@ -247,7 +246,7 @@ python tests/test_causal_rag_evidence.py
 
 ---
 
-## 🛠️ Advanced Usage
+##  Advanced Usage
 
 ### Custom Tool Configuration
 
@@ -288,7 +287,7 @@ tools["causal_rag"] = CausalRAGEvidenceRetriever(
 
 ---
 
-## 🎛️ Configuration
+##  Configuration
 
 ### Environment Variables
 ```env
@@ -307,7 +306,7 @@ GEMINI_API_KEY=your_key_here
 
 ---
 
-## 📈 Performance
+##  Performance
 
 | Metric | Value |
 |--------|-------|
@@ -320,7 +319,7 @@ GEMINI_API_KEY=your_key_here
 
 ---
 
-## 🔍 Tool Routing Logic
+##  Tool Routing Logic
 
 ### LLM-Based Selection (Primary)
 Gemini analyzes the query and selects appropriate tools based on:
@@ -341,7 +340,7 @@ System automatically adds:
 
 ---
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Common Issues
 
@@ -366,7 +365,7 @@ See [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) for more.
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions are welcome! Please:
 
@@ -378,13 +377,13 @@ Contributions are welcome! Please:
 
 ---
 
-## 📝 License
+##  License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
 ---
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - **Gemini 2.5 Pro** - Primary LLM for reasoning and generation
 - **FAISS** - Fast similarity search
@@ -402,7 +401,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-## 🗺️ Roadmap
+##  Roadmap
 
 - [ ] Add more specialized tools (numerical, temporal)
 - [ ] Implement streaming responses
@@ -414,7 +413,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-## 📊 Project Stats
+##  Project Stats
 
 - **Lines of Code**: ~5,000+
 - **Tools**: 5 (+ 1 standalone)
@@ -425,6 +424,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-**Built with ❤️ for call center analytics**
+**Built with  for call center analytics**
 
 Last Updated: 2025-12-02
