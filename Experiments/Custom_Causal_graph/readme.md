@@ -38,7 +38,7 @@ Place your dataset files in the configured path (default: `/kaggle/input/dataset
 
 Or set `download_if_missing=True` in the DataLoader to auto-download from Kaggle.
 
-## 💻 Usage
+## Usage
 
 ### Basic Usage
 ```python
