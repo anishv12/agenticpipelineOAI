@@ -2,8 +2,6 @@
 
 This repository implements a Maximum Entropy Inverse Reinforcement Learning (IRL) pipeline designed to analyze customer service agent transcripts and recover the implicit reward (preference) function that best explains human agent behavior.
 
-This README is written for a developer or data scientist who is new to the codebase and needs a complete, runnable understanding: project goals, data formats, component behaviors, math and algorithms, installation, and troubleshooting.
-
 --
 
 **Table of contents**
@@ -75,9 +73,6 @@ Minimal example used by internal parsing:
 	]
 }
 ```
-
-Important: The code expects transcripts where agents and customers are distinguishable after normalization. If your raw speaker labels are inconsistent, `normalize_speakers()` handles heuristics to coerce labels into `Agent` or `Customer`.
-
 --
 
 ## The action set and feature mapping
@@ -168,15 +163,8 @@ Remarks:
 ## Installation and environment setup
 
 These commands assume Windows PowerShell (the project includes an example `myenv` virtualenv but you may prefer to create your own environment).
-
-1) Use the included virtualenv (quick):
-
-```powershell
-.\myenv\Scripts\Activate.ps1
-python -V
-```
-
-2) Or create a new venv and install dependencies:
+`
+1) Create a new venv and install dependencies:
 
 ```powershell
 python -m venv .venv
@@ -250,7 +238,6 @@ learned weights: [ 1.2, -0.4, 0.8, 0.6 ]
 # - Positive weight on Empathy_Apology => agents prefer showing empathy.
 # - Negative on Explain_Policy_Rigid => agents avoid rigid policy explanations.
 ```
-
 --
 
 ## Configuration, hyperparameters and tuning
@@ -265,45 +252,3 @@ Diagnostics to inspect after training:
 - final loss value and convergence message from `scipy.optimize`.
 
 --
-
-## Debugging & common errors
-
-- ImportError: missing packages — ensure you activated the virtualenv and installed dependencies.
-- Gemini/API errors: check credentials and rate limits; ensure prompt returns strict JSON and the client wrapper parses it robustly.
-- Empty trajectories: confirm `parse_transcripts_with_gemini()` is extracting actions for the `Agent` turns; check your prompts and the LLM output format.
-- Optimization not converging: try increasing `maxiter`, try different `init_w`, or increase `lambda_reg` to stabilize.
-
-When asking for help, paste the full traceback and a small sample of the input JSON that reproduces the issue.
-
---
-
-## Data privacy & security
-
-- Transcripts may contain PII. Before sending any data to Gemini or other LLMs, follow your organization's data governance: anonymize or redact PII where required.
-- Keep API keys and service account credentials out of version control — use environment variables or secure secret management.
-
---
-
-## Reproducibility & tests
-
-- Add a `requirements.txt` or `pyproject.toml` for deterministic installs.
-- Include a small `data/sample_transcripts.json` in a `tests/` folder and a unit test verifying that `parse_transcripts_with_gemini()` returns actions in the expected format (you can mock the LLM during unit tests).
-
---
-
-## Next steps & contributions
-
-- Add a `requirements.txt` by scanning imports.
-- Provide a `scripts/run_example.sh` or PowerShell alternative for one-line runs.
-- Expand IRL solver to consider real states (not stateless) if transcripts contain reliable state annotations.
-
-If you want, I can:
-- Run `main.py` and capture errors / tracebacks.
-- Produce a `requirements.txt` by inspecting the codebase imports.
-- Add a small `tests/sample_transcripts.json` file and a unit test that mocks Gemini.
-
---
-
-License & authorship
-
-Add your preferred license here (e.g., MIT). This README was generated to help onboard new contributors; please edit project-specific details as required.
