@@ -18,7 +18,7 @@ if 'GEMINI_API_KEY' in os.environ:
 load_dotenv(dotenv_path=env_path, override=True)
 
 # FORCE SET API KEY
-os.environ["GEMINI_API_KEY"] = "AIzaSyAlD02IjdSdaSnHS68wcV-uZjkJM4A6h10"
+os.environ["GEMINI_API_KEY"] = "YOUR_API_KEY"
 
 # Fallback: Manually read .env if load_dotenv failed
 if not os.getenv("GEMINI_API_KEY"):
