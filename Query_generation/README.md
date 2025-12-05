@@ -163,15 +163,3 @@ Each generated query is a string. QA pairs are emitted as a list of objects with
 - If the router or tools misclassify a query type, try adding more examples in the `QUERY_TYPES` mapping in `Query_gen.py` to make the prompt clearer.
 
 
-## Contributing
-
-- If you improve prompts, add more example queries, or expand the dataset templates, please open a PR describing the change and include small, focused tests where appropriate.
-
-## Security & privacy
-
-- Do not upload real customer transcripts or PII to public model endpoints by mistake. When experimenting, prefer synthetic or redacted transcripts.
-
-## License
-
-This project inherits the repository license (see `LICENSE` in the repo root). When in doubt, keep prompts and generated outputs internal.
-
