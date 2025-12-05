@@ -1,4 +1,4 @@
-# 📁 Project Directory Structure
+#  Project Directory Structure
 
 ## Root Directory
 ```
@@ -34,7 +34,7 @@ agenticpipelineOAI-1/
 
 ---
 
-## 📂 Detailed Structure
+##  Detailed Structure
 
 ### `src/` - Source Code
 
@@ -190,7 +190,7 @@ docs/
 
 ---
 
-## 🔧 Configuration Files
+##  Configuration Files
 
 ### `.env` - Environment Variables
 ```
@@ -209,7 +209,7 @@ rich
 
 ---
 
-## 🚀 Entry Points
+##  Entry Points
 
 ### Command Line Interface
 ```bash
@@ -231,7 +231,7 @@ python app.py
 
 ---
 
-## 📊 Data Flow
+##  Data Flow
 
 ```
 User Query
@@ -251,7 +251,7 @@ Response
 
 ---
 
-## 🎯 Tool → Data Mapping
+##  Tool → Data Mapping
 
 | Tool | Data Directory | Files Used |
 |------|---------------|------------|
@@ -263,15 +263,15 @@ Response
 
 ---
 
-## 📝 Notes
+##  Notes
 
 ### Clean Structure Benefits
-- ✅ All tests in `tests/`
-- ✅ All notebooks in `notebooks/`
-- ✅ All scripts in `scripts/`
-- ✅ All docs in `docs/`
-- ✅ Data organized by use case
-- ✅ Clean root directory
+-  All tests in `tests/`
+-  All notebooks in `notebooks/`
+-  All scripts in `scripts/`
+-  All docs in `docs/`
+-  Data organized by use case
+-  Clean root directory
 
 ### Migration Notes
 - All file paths in code remain valid (relative imports)
@@ -280,7 +280,7 @@ Response
 
 ---
 
-## 🔍 Finding Files
+##  Finding Files
 
 ### By Purpose
 - **Run the pipeline**: `main.py`
