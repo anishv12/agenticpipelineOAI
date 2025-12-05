@@ -12,6 +12,7 @@ This repository implements a Maximum Entropy Inverse Reinforcement Learning (IRL
 - IRL algorithm & math (detailed)
 - Installation and environment setup
 - Running the pipeline
+- Configuration, hyperparameters and tuning
 
 
 ## Project overview
