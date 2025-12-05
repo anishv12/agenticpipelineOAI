@@ -101,7 +101,7 @@ If you want to verify the pipeline quickly, create a tiny transcripts JSON with 
 
 Troubleshooting
 ---------------
-- "❌ CRITICAL ERROR: Missing GPU libraries": this script requires RAPIDS/cuPy/cuML — ensure you installed RAPIDS matching your CUDA version.
+- " CRITICAL ERROR: Missing GPU libraries": this script requires RAPIDS/cuPy/cuML — ensure you installed RAPIDS matching your CUDA version.
 - `torch` / DLL load errors on Windows: try installing CPU-only torch wheel or increase Windows pagefile.
 - MemoryErrors: reduce batch sizes in `build_dialogue_spans()` or increase GPU memory.
 - `faiss` import errors: prefer conda installation for `faiss-gpu`.
