@@ -1,4 +1,4 @@
-# 📘 Incremental ChromaDB Clustering + CRAG Summarization Pipeline
+#  Incremental ChromaDB Clustering + CRAG Summarization Pipeline
 
 ### **EraRAG + GMM Topic Discovery + Gemini Cluster Summarization**
 
@@ -14,7 +14,7 @@ It is designed for **call-center transcript analytics**, **multi-topic retrieval
 
 ---
 
-## 🚀 High-Level Pipeline
+##  High-Level Pipeline
 
 ```
 User Query
@@ -34,9 +34,9 @@ Final Analytic Answer
 
 ---
 
-## 📦 Key Features
+##  Key Features
 
-### ✅ 1. Incremental Retrieval (EraRAG-style)
+###  1. Incremental Retrieval (EraRAG-style)
 
 Each iteration:
 - Fetch a batch from ChromaDB  
@@ -48,7 +48,7 @@ Stops when enough **diverse semantic topics** are found.
 
 ---
 
-### ✅ 2. Gaussian Mixture Model Topic Discovery
+###  2. Gaussian Mixture Model Topic Discovery
 
 GMM supports:
 - Soft clustering  
@@ -57,7 +57,7 @@ GMM supports:
 
 ---
 
-### ✅ 3. Cluster Summarization With Gemini (CRAG Step 1)
+###  3. Cluster Summarization With Gemini (CRAG Step 1)
 
 Each cluster produces:
 - Condensed insights  
@@ -66,7 +66,7 @@ Each cluster produces:
 
 ---
 
-### ✅ 4. Final Answer Generation (CRAG Step 2)
+###  4. Final Answer Generation (CRAG Step 2)
 
 Gemini aggregates all cluster summaries into a **single answer**, explaining:
 - Themes  
@@ -76,7 +76,7 @@ Gemini aggregates all cluster summaries into a **single answer**, explaining:
 ---
 
 
-## ▶️ Running the Pipeline
+##  Running the Pipeline
 
 ```python
 query = "What were the various promo codes mentioned?"
@@ -85,7 +85,7 @@ run_crag_pipeline(query)
 
 ---
 
-## 🧰 Requirements
+##  Requirements
 
 ```bash
 pip install chromadb sentence-transformers google-generativeai scikit-learn numpy pandas
