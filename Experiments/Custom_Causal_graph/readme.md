@@ -1,4 +1,4 @@
-# Custom Causal Graph - Contact Center Analytics
+# Custom Causal Graph 
 
 A sophisticated AI-powered system for analyzing customer service transcripts to identify causal relationships between agent actions and customer reactions.
 
