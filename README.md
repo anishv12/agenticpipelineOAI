@@ -224,13 +224,13 @@ python tests/test_causal_rag_evidence.py
 ```
 
 ### Test Coverage
-- ✅ Pipeline integration
-- ✅ Tool selection logic
-- ✅ Evidence retrieval
-- ✅ Fact extraction
-- ✅ Cache behavior
-- ✅ Interactive flow
-- ✅ Edge cases
+-  Pipeline integration
+-  Tool selection logic
+-  Evidence retrieval
+-  Fact extraction
+-  Cache behavior
+-  Interactive flow
+-  Edge cases
 
 ---
 
@@ -388,7 +388,7 @@ Contributions are welcome! Please:
 
 ---
 
-## 📞 Support
+##  Support
 
 - **Documentation**: See `docs/` directory
 - **Issues**: Open a GitHub issue
