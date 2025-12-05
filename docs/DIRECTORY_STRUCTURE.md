@@ -298,5 +298,3 @@ Response
 
 ---
 
-**Last Updated**: 2025-12-02  
-**Structure Version**: 2.0 (Reorganized)
