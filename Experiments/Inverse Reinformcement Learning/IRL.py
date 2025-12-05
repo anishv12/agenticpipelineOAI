@@ -8,9 +8,7 @@ import re
 
 api_key = os.environ.get("GEMINI_API_KEY")
 if not api_key:
-    # Fallback/Error handling
     print("[WARNING] GEMINI_API_KEY not found in environment variables.")
-    # api_key = "YOUR_KEY_HERE" # Uncomment for local testing only
 
 if api_key:
     genai.configure(api_key=api_key)
