@@ -2,21 +2,21 @@
 
 A sophisticated AI-powered system for analyzing customer service transcripts to identify causal relationships between agent actions and customer reactions.
 
-## 🎯 Features
+##  Features
 
 - **Causal Pair Extraction**: Uses Google Gemini AI to identify key cause-effect patterns in conversations
 - **Intelligent Re-ranking**: GPU-accelerated semantic ranking using CrossEncoder
 - **Sentiment Analysis**: Multi-lingual sentiment detection for query understanding
 - **RAG-based Q&A**: Retrieval-Augmented Generation for answering analytical queries
 
-## 📋 Prerequisites
+##  Prerequisites
 
 - Python 3.8+
 - CUDA-capable GPU (optional, but recommended)
 - Google Gemini API key
 - Kaggle account (if downloading dataset)
 
-## 🚀 Installation
+##  Installation
 
 1. **Clone or download the script**
 
@@ -30,7 +30,7 @@ pip install torch pandas google-generativeai transformers sentence-transformers 
 export GEMINI_API_KEY='your_gemini_api_key_here'
 ```
 
-## 📁 Dataset Structure
+##  Dataset Structure
 
 Place your dataset files in the configured path (default: `/kaggle/input/dataset`):
 - `inter-iit_data.json` - Transcript conversations
@@ -83,12 +83,12 @@ The system provides:
 
 ## 🛡️ Security Note
 
-⚠️ **Never commit API keys to version control!** Always use environment variables:
+ **Never commit API keys to version control!** Always use environment variables:
 ```bash
 export GEMINI_API_KEY='your_key'
 ```
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
 **Import Errors**: Install missing packages
 ```bash
@@ -107,14 +107,14 @@ loader = DataLoader(download_if_missing=True)
 
 **API Rate Limits**: Add delays between requests or reduce processing limit
 
-## 📝 Example Queries
+## Example Queries
 
 - "List instances where customers were happy"
 - "What causes customer frustration?"
 - "Show me examples of effective agent responses"
 - "Find patterns in escalated calls"
 
-## 🔄 Workflow
+##  Workflow
 
 1. **Data Loading** → Loads transcripts and features
 2. **Causal Extraction** → Gemini identifies trigger-reaction pairs
@@ -122,11 +122,11 @@ loader = DataLoader(download_if_missing=True)
 4. **Re-ranking** → Finds most relevant transcripts
 5. **Generation** → Creates comprehensive answer with evidence
 
-## 📄 License
+## License
 
 Ensure compliance with Google Gemini API terms and dataset licensing.
 
-## 🤝 Contributing
+## Contributing
 
 Contributions welcome! Consider:
 - Adding caching for processed data
