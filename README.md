@@ -1,6 +1,6 @@
 # Agentic Call-Centre Analytics Pipeline
 
-A sophisticated multi-tool retrieval system for call center analytics, powered by Gemini 2.5 Pro and specialized evidence retrieval tools.
+A sophisticated multi-tool retrieval system for call center analytics, using Gemini 2.5 Pro and specialized evidence retrieval tools.
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 
@@ -377,11 +377,6 @@ Contributions are welcome! Please:
 
 ---
 
-##  License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
 
 ##  Acknowledgments
 
