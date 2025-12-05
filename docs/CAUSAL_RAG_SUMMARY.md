@@ -6,12 +6,12 @@
 **File**: `src/tools/causal_rag_evidence.py`
 
 A complete, production-ready evidence retrieval tool with:
-- ✅ Motif-based causal pattern retrieval
-- ✅ Hybrid velocity scoring (semantic + lexical)
-- ✅ Conversation history tracking with coreference resolution
-- ✅ Cross-encoder reranking
-- ✅ Causal chain-of-thought generation
-- ✅ Full `ToolInterface` compatibility (ready for pipeline integration)
+-  Motif-based causal pattern retrieval
+-  Hybrid velocity scoring (semantic + lexical)
+-  Conversation history tracking with coreference resolution
+-  Cross-encoder reranking
+-  Causal chain-of-thought generation
+-  Full `ToolInterface` compatibility (ready for pipeline integration)
 
 **Key Classes**:
 - `DialogueSpan`: Represents conversation spans
