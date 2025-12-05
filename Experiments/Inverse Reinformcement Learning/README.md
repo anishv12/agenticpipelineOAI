@@ -1,6 +1,6 @@
 # Inverse Reinforcement Learning (IRL) Pipeline for Agent Transcripts
 
-This repository implements a Maximum Entropy Inverse Reinforcement Learning (IRL) pipeline designed to analyze customer service agent transcripts and recover the implicit reward (preference) function that best explains human agent behavior.
+This repository implements a Maximum Entropy Inverse Reinforcement Learning (IRL) pipeline designed to analyze customer service agent transcripts and recover the implicit reward (preference) function that best explains agent behavior.
 
 --
 
