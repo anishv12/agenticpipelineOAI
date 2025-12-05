@@ -127,7 +127,7 @@ Customize this mapping only if you also update model evaluation and the IRL solv
 --
 
 ## IRL algorithm & math (detailed)
-
+$x^2 + y^2 = z^2$
 Notation:
 - Let A be the finite set of actions.
 - phi(a) ∈ R^d is the feature vector for action a (d=4 here).
@@ -137,6 +137,7 @@ Softmax policy:
 
 	P_theta(a) = exp(theta^T phi(a)) / sum_{a' in A} exp(theta^T phi(a'))
 	>**Φ_expert = (1/M) ∑ (sum over trajectories) ∑ (sum over steps) φ(a_step)**
+	$x^2 + y^2 = z^2$
 
 Expected feature counts under theta (stateless per-decision approximation):
 
