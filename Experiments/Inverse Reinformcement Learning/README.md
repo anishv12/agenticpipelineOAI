@@ -110,7 +110,7 @@ Customize this mapping only if you also update model evaluation and the IRL solv
 	- Output: For each conversation, a trajectory: a list of `(state, action)` pairs. States are typically derived from the customer message(s) immediately prior to an agent action (or encoded as contextual metadata). In this repo states are abstracted away and we primarily use action sequences and features.
 
 - `convert_actions_to_feature_arrays(actions, ACTION_FEATURE_MAP)`
-	- Converts an action sequence into a sequence of phi(a) vectors (NumPy arrays). The solver expects a list of trajectories where each trajectory is an array of feature vectors (shape: N x 4 or list of 1D arrays of length 4).
+	- Converts an action sequence into a sequence of $\phi(a)$ vectors (NumPy arrays). The solver expects a list of trajectories where each trajectory is an array of feature vectors (shape: N x 4 or list of 1D arrays of length 4).
 
 - `solve_irl(trajectories, lambda_reg=1.0, maxiter=200, init_w=None)`
 	- Input: `trajectories`: list of trajectories (each a sequence of 4-dim arrays), regularization weight `lambda_reg` (L2), `maxiter`, optional `init_w`.
