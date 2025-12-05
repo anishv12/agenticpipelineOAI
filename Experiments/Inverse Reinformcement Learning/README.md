@@ -175,17 +175,6 @@ $env:GOOGLE_API_KEY = "YOUR_API_KEY"
 # or follow the authentication method required by your gemini client (service account JSON path, etc.)
 ```
 
-3) Optional: create `requirements.txt` for reproducibility:
-
-```
-numpy
-pandas
-scipy
-google-generative-ai
-
-# Add any other project-specific libs you see in the codebase
-```
-
 
 ## Running the pipeline
 
