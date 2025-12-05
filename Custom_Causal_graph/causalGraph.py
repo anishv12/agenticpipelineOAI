@@ -13,7 +13,7 @@ import kagglehub
 # ==============================================================================
 class Config:
     # ⚠️ SECURITY NOTE: Ideally, set this in your environment variables: export GEMINI_API_KEY='your_key'
-    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyAlD02IjdSdaSnHS68wcV-uZjkJM4A6h10") 
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "YOUR_API_KEY") 
     
     # Models
     GEMINI_MODEL = "gemini-2.0-flash" # Updated to latest standard or use 'gemini-1.5-flash'
