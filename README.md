@@ -162,7 +162,7 @@ python main.py --query "Why did customers cancel their subscriptions?"
 - **Best for**: Similar questions asked before
 - **Storage**: Last 50 Q&A pairs
 
-### 5. **Causal RAG Tool** (`causal_rag_evidence.py`) - NEW! 🆕
+### 5. **Causal RAG Tool** (`causal_rag_evidence.py`) - NEW! 
 - **Method**: Motif-based patterns + velocity scoring
 - **Best for**: Causal triggers, "why" questions
 - **Features**: Coreference resolution, multi-turn support
