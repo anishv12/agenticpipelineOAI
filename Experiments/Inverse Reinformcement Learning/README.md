@@ -135,21 +135,19 @@ Notation:
 
 Softmax policy:
 
-	P_theta(a) = exp(theta^T phi(a)) / sum_{a' in A} exp(theta^T phi(a'))
 $$P_\theta(a) = \frac{\exp(\theta^T \phi(a))}{\sum_{a' \in A} \exp(\theta^T \phi(a'))}$$
-
 
 Expected feature counts under theta (stateless per-decision approximation):
 
-	Phi_model(theta) = sum_{a in A} P_theta(a) * phi(a)
+$$\Phi_{model}(\theta) = \sum_{a \in A} P_\theta(a) \phi(a)$$
 
 Expert (empirical) feature counts:
 
-	Phi_expert = (1 / M) * sum_{i=1..M} sum_{t in trajectory_i} phi(a_{i,t})
+$$\Phi_{expert} = \frac{1}{M} \sum_{traj} \sum_{step} \phi(a_{step})$$
 
 Loss:
 
-	L(theta) = ||Phi_expert - Phi_model(theta)||^2 + lambda * ||theta||^2
+$$L(\theta) = ||\Phi_{expert} - \Phi_{model}(\theta)||^2 + \lambda ||\theta||^2$$
 
 Gradient (for optimizer): standard gradient of squared error plus 2*lambda*theta. The code computes numerical or analytical gradients and feeds them into `scipy.optimize.minimize`.
 
