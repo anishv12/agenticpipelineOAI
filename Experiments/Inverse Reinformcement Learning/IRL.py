@@ -179,11 +179,7 @@ def generate_report(weights):
         print(f"Feature '{name}': {w:+.4f}")
 
 if __name__ == "__main__":
-    file_path = '/content/sampled_transcripts.json'
-
-    # Handle the file if uploaded to the current directory
-    if not os.path.exists(file_path):
-        file_path = 'sampled_transcripts[1].json' # Fallback to local name
+    file_path = '/content/all_transcripts.json'
 
     if os.path.exists(file_path):
         with open(file_path, 'r') as f:
