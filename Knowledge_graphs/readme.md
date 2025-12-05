@@ -42,6 +42,7 @@ The system follows a multi-stage pipeline:
 │   ├── mpnet_encoder.py        # Query embedding using MPNet
 │   └── transcript_ranker.py    # Ranks transcripts by relevance
 ├── graph/
+|   ├── KG-Builder.ipynb        # Graph Construction
 │   ├── mst_builder.py          # Builds graphs and computes MST
 │   └── graph_formatter.py      # Formats graph output for LLMs
 ├── llm/
