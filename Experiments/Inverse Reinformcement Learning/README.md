@@ -18,11 +18,11 @@ This repository implements a Maximum Entropy Inverse Reinforcement Learning (IRL
 
 ## Project overview
 
-Goal: Given observed agent trajectories (a sequence of (state, action) pairs extracted from conversation transcripts), learn a weight vector w that defines a reward R(a) = w^T phi(a) over a small fixed action set. The learned weights explain which action features agents prefer in the corpus.
+Goal: Given observed agent trajectories (a sequence of (state, action) pairs extracted from conversation transcripts), learn a weight vector w that defines a reward $R(a) = w^T \phi(a)$ over a small fixed action set. The learned weights explain which action features agents prefer in the corpus.
 
 Key assumptions:
 - Actions are discrete and map to fixed 4-dimensional feature vectors.
-- Agents act stochastically according to a Boltzmann (softmax) policy P(a|s) ∝ exp(w^T phi(a)).
+- Agents act stochastically according to a Boltzmann (softmax) policy $P(a|s) \propto \exp(w^T \phi(a))$.
 - Observed feature counts from expert trajectories should match expected feature counts under the inferred policy.
 
 Why maximum entropy IRL? It finds the simplest (maximum entropy) stochastic policy consistent with observed feature expectations, which helps avoid overfitting when trajectories are noisy.
@@ -116,7 +116,7 @@ Customize this mapping only if you also update model evaluation and the IRL solv
 	- Input: `trajectories`: list of trajectories (each a sequence of 4-dim arrays), regularization weight `lambda_reg` (L2), `maxiter`, optional `init_w`.
 	- Algorithm: Maximum Entropy IRL using a gradient-based minimizer (`scipy.optimize.minimize`, BFGS or L-BFGS-B). The loss is
 
-		L(theta) = ||Phi_expert - Phi_model(theta)||^2 + lambda * ||theta||^2
+	    $$L(\theta) = ||\Phi_{expert} - \Phi_{model}(\theta)||^2 + \lambda ||\theta||^2$$
 
 		where Phi_expert = average feature counts from expert trajectories, and Phi_model(theta) = expected feature counts under the softmax policy induced by theta.
 
@@ -244,7 +244,7 @@ learned weights: [ 1.2, -0.4, 0.8, 0.6 ]
 - `optimizer`: BFGS or L-BFGS-B; choose L-BFGS-B if you need box constraints.
 
 Diagnostics to inspect after training:
-- `Phi_expert` vs `Phi_model(theta_hat)` — these should be close.
+- `$\Phi_{expert}$` vs `$\Phi_{model}(\theta)$` — these should be close.
 - final loss value and convergence message from `scipy.optimize`.
 
 --
