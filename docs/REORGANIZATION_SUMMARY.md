@@ -1,12 +1,12 @@
-# 📁 Project Reorganization Summary
+#  Project Reorganization Summary
 
-## ✅ What Was Done
+##  What Was Done
 
 The project has been reorganized into a clean, logical structure with all files properly categorized by purpose.
 
 ---
 
-## 🔄 File Movements
+##  File Movements
 
 ### Tests → `tests/`
 Moved all test files to a dedicated test directory:
@@ -70,11 +70,11 @@ Moved documentation files to docs directory:
 
 ---
 
-## 📂 New Directory Structure
+##  New Directory Structure
 
 ```
 agenticpipelineOAI-1/
-├── 📄 Core Files (Root)
+├──  Core Files (Root)
 │   ├── main.py                   # CLI entry point
 │   ├── app.py                    # Gradio web interface
 │   ├── interactive_session.py    # Interactive sessions
@@ -83,7 +83,7 @@ agenticpipelineOAI-1/
 │   ├── .env                     # Environment variables
 │   └── README.md                # Main documentation
 │
-├── 📁 src/                      # Source code
+├──  src/                      # Source code
 │   ├── pipeline.py              # Main orchestrator
 │   ├── agents/                  # Agent components
 │   │   ├── consolidator.py
@@ -105,7 +105,7 @@ agenticpipelineOAI-1/
 │   │   └── transcript_store.py
 │   └── utils/                   # Utility functions
 │
-├── 📁 data/                     # Data organized by use case
+├──  data/                     # Data organized by use case
 │   ├── causal_rag/              # Causal RAG data
 │   ├── evidence/                # Evidence data
 │   │   ├── orthogonal/
@@ -113,15 +113,15 @@ agenticpipelineOAI-1/
 │   ├── fact/                    # Fact tool data
 │   └── transcripts/             # Transcript data
 │
-├── 📁 tests/                    # All test files
-├── 📁 scripts/                  # Utility scripts
-├── 📁 notebooks/                # Jupyter notebooks
-└── 📁 docs/                     # Documentation
+├──  tests/                    # All test files
+├──  scripts/                  # Utility scripts
+├──  notebooks/                # Jupyter notebooks
+└──  docs/                     # Documentation
 ```
 
 ---
 
-## ✅ Benefits of Reorganization
+##  Benefits of Reorganization
 
 ### 1. **Clean Root Directory**
 - Only essential files at root level
@@ -146,9 +146,9 @@ agenticpipelineOAI-1/
 
 ---
 
-## 🔧 Code Changes Required
+##  Code Changes Required
 
-### ✅ No Breaking Changes!
+###  No Breaking Changes!
 
 All existing code continues to work because:
 - Source code (`src/`) structure unchanged
@@ -156,7 +156,7 @@ All existing code continues to work because:
 - Relative imports still work
 - Test discovery patterns still valid
 
-### 📝 Optional Updates
+###  Optional Updates
 
 You may want to update test runners to use the new `tests/` directory:
 
@@ -173,7 +173,7 @@ pytest tests/
 
 ---
 
-## 🎯 Quick Reference
+##  Quick Reference
 
 ### Run the Pipeline
 ```bash
@@ -205,7 +205,7 @@ docs/INTERACTIVE_SESSION.md     # Interactive mode
 
 ---
 
-## 📊 File Count Summary
+##  File Count Summary
 
 | Directory | Files | Purpose |
 |-----------|-------|---------|
@@ -223,7 +223,7 @@ docs/INTERACTIVE_SESSION.md     # Interactive mode
 
 ---
 
-## 🔍 Finding Files
+##  Finding Files
 
 ### By Task
 - **Run pipeline**: `main.py`
@@ -241,15 +241,15 @@ docs/INTERACTIVE_SESSION.md     # Interactive mode
 
 ---
 
-## ✨ Next Steps
+##  Next Steps
 
 1. **Update your IDE/editor** to recognize the new structure
 2. **Update any custom scripts** that reference old paths
 3. **Update CI/CD pipelines** if you have them
-4. **Enjoy the clean structure!** 🎉
+4. **Enjoy the clean structure!** 
 
 ---
 
 **Reorganization Date**: 2025-12-02  
-**Status**: ✅ Complete  
-**Breaking Changes**: ❌ None
+**Status**:  Complete  
+**Breaking Changes**:  None
