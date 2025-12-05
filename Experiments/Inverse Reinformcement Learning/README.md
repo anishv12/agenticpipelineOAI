@@ -75,13 +75,15 @@ Minimal example used by internal parsing:
 
 Action set used by the LLM parser (and the rest of the pipeline):
 
-- `Standard_Greeting`
+- `Standard_Greeting` (Baseline: maps to zero vector `[0,0,0,0]`)
 - `Empathy_Apology` (Feature index 0)
 - `Explain_Policy_Rigid` (Feature index 1)
 - `Offer_Promo_Discount` (Feature index 2)
 - `Tech_Resolution` (Feature index 3)
 
-The project uses a fixed mapping ACTION_FEATURE_MAP: each action maps to a 4-dimensional feature vector phi(a) (one-hot or multi-hot, depending on design). Example mapping (pseudocode):
+> **Note:** Because `Standard_Greeting` is the baseline (zero vector), the learned weights for other actions represent how much an agent prefers them *relative* to a standard greeting.
+
+The code uses a fixed mapping ACTION_FEATURE_MAP: each action maps to a 4-dimensional feature vector phi(a) (one-hot or multi-hot, depending on design). Example mapping (pseudocode):
 
 ```
 ACTION_FEATURE_MAP = {
@@ -132,6 +134,7 @@ Notation:
 - Let **A** be the finite set of actions.
 - $\phi(a) \in \mathbb{R}^d$ is the feature vector for action a (d=4 here).
 - $\theta \in \mathbb{R}^d$ is the weight vector we want to learn.
+- $M$ is the total number of observed agent decisions (steps) in the dataset.
 
 Softmax policy:
 
