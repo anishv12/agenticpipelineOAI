@@ -418,7 +418,3 @@ Contributions are welcome! Please:
 - **Supported Query Types**: Why, What, How many, Follow-ups
 
 ---
-
-**Built with  for call center analytics**
-
-Last Updated: 2025-12-02
